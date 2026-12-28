@@ -166,80 +166,43 @@
         "padding_bottom": 36
       }
     },
-    "scrolling_promotion_gqQrxK": {
-      "type": "scrolling-promotion",
+    "wavy_marquee_HiRyQj": {
+      "type": "wavy-marquee",
       "blocks": {
-        "announcement_V6HCmb": {
-          "type": "announcement",
+        "phrase_BJcjHF": {
+          "type": "phrase",
           "settings": {
-            "icon": "none",
-            "icon_size": "medium",
-            "custom_icon": "",
-            "text": "BEAUTIK",
-            "text_size": 20,
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "announcement_V6HCmb"
-      ],
-      "name": "t:sections.scrolling-promotion.presets.name",
-      "settings": {
-        "direction": "left",
-        "speed": 2.5,
-        "show_divider": false,
-        "use_custom_colors": true,
-        "colors_icon": "#ffffff",
-        "colors_text": "#ffffff",
-        "colors_background": "#212326",
-        "gradient_background": "",
-        "padding_top": 20,
-        "padding_bottom": 20
-      }
-    },
-    "rich_text_iPTEGL": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_NEyD4Q": {
-          "type": "heading",
-          "settings": {
-            "heading": "AT BEAUTIK",
-            "heading_size": "h1",
-            "heading_tag": "h2"
+            "text": "Good hair"
           }
         },
-        "text_z3jQfd": {
-          "type": "text",
+        "phrase_QDA6Da": {
+          "type": "phrase",
           "settings": {
-            "text": "<p>Welcome to our store, where beauty meets innovation. We are dedicated to bringing you high-quality, easy-to-use beauty tools that simplify your daily routine and help you look your best with minimal effort.</p><p>Our mission is to empower confidence through smart, modern products designed for real life. From precision grooming to effortless styling, every item we offer is carefully selected to deliver results you can see and feel.</p><p>We believe beauty should be convenient, effective, and accessible to everyone. That’s why we focus on combining sleek design, reliable performance, and affordability—so you can enjoy salon-quality results anytime, anywhere.</p>",
-            "text_size": "typeset2",
-            "secondary_color": false,
-            "highlight_phrases": "",
-            "highlight_style": "marker"
+            "text": "Great confidence"
           }
         }
       },
       "block_order": [
-        "heading_NEyD4Q",
-        "text_z3jQfd"
+        "phrase_BJcjHF",
+        "phrase_QDA6Da"
       ],
-      "name": "t:sections.rich-text.presets.name",
+      "name": "Wavy Marquee",
       "settings": {
-        "text_alignment": "left",
-        "mobile_text_alignment": "left",
-        "horizontal_content": false,
-        "narrow": false,
-        "show_divider": false,
-        "use_custom_colors": false,
-        "colors_button_label": "#ffffff",
-        "colors_button_background": "#1a1b18",
-        "colors_text": "#212326",
-        "colors_background": "#ffffff",
-        "colors_highlight": "#bbff00",
-        "gradient_background": "",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "separator": "-",
+        "font_size": 18,
+        "spacing": 3,
+        "uppercase": true,
+        "theme_font": false,
+        "height": 28,
+        "wavelength": 520,
+        "thickness": 42,
+        "speed": 90,
+        "direction": "-1",
+        "pause_hover": false,
+        "bg_color": "#F4F5F1",
+        "band_color": "#EBCBE0",
+        "text_color": "#3A2A38",
+        "padding": 28
       }
     },
     "scrolling_promotion_yJEgih": {
@@ -386,8 +349,7 @@
     "slideshow",
     "featured_product_RCYCaB",
     "featured_collection_pFtVJA",
-    "scrolling_promotion_gqQrxK",
-    "rich_text_iPTEGL",
+    "wavy_marquee_HiRyQj",
     "scrolling_promotion_yJEgih",
     "faq_VkHiGm",
     "guarantees_QbnCCW"
