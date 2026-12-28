@@ -205,38 +205,6 @@
         "padding": 28
       }
     },
-    "scrolling_promotion_yJEgih": {
-      "type": "scrolling-promotion",
-      "blocks": {
-        "announcement_pGUAFw": {
-          "type": "announcement",
-          "settings": {
-            "icon": "none",
-            "icon_size": "medium",
-            "custom_icon": "",
-            "text": "Delivery All Over Lebanon",
-            "text_size": 20,
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "announcement_pGUAFw"
-      ],
-      "name": "t:sections.scrolling-promotion.presets.name",
-      "settings": {
-        "direction": "left",
-        "speed": 1.6,
-        "show_divider": false,
-        "use_custom_colors": true,
-        "colors_icon": "#ffffff",
-        "colors_text": "#ffffff",
-        "colors_background": "#212326",
-        "gradient_background": "",
-        "padding_top": 20,
-        "padding_bottom": 20
-      }
-    },
     "faq_VkHiGm": {
       "type": "faq",
       "blocks": {
@@ -280,68 +248,141 @@
         "padding_bottom": 36
       }
     },
-    "guarantees_QbnCCW": {
-      "type": "guarantees",
+    "video_carousel_a8KbjJ": {
+      "type": "video-carousel",
       "blocks": {
-        "guarantee_ej4aWF": {
-          "type": "guarantee",
+        "video_XAnDdX": {
+          "type": "video",
           "settings": {
-            "icon": "truck",
-            "icon_size": "small",
-            "custom_icon": "",
-            "title": "Delivery all over lebanon",
-            "title_size": "h4",
-            "text": ""
+            "caption": "New arrivals",
+            "product": ""
           }
         },
-        "guarantee_g6xKng": {
-          "type": "guarantee",
+        "video_8gCyc4": {
+          "type": "video",
           "settings": {
-            "icon": "chat_bubble",
-            "icon_size": "small",
-            "custom_icon": "",
-            "title": "24/7 support",
-            "title_size": "h4",
-            "text": ""
+            "caption": "Behind the scenes",
+            "product": ""
           }
         },
-        "guarantee_mnRC4h": {
-          "type": "guarantee",
+        "video_ici7Hx": {
+          "type": "video",
           "settings": {
-            "icon": "check_mark",
-            "icon_size": "small",
-            "custom_icon": "",
-            "title": "Cash on delivery",
-            "title_size": "h4",
-            "text": ""
+            "caption": "Customer favorites",
+            "product": ""
+          }
+        },
+        "video_dETYAD": {
+          "type": "video",
+          "settings": {
+            "caption": "See it in action",
+            "product": ""
+          }
+        },
+        "video_G8H8hV": {
+          "type": "video",
+          "settings": {
+            "caption": "Find your fit",
+            "product": ""
+          }
+        },
+        "video_JqhFVw": {
+          "type": "video",
+          "settings": {
+            "caption": "Little home edit",
+            "product": ""
           }
         }
       },
       "block_order": [
-        "guarantee_ej4aWF",
-        "guarantee_g6xKng",
-        "guarantee_mnRC4h"
+        "video_XAnDdX",
+        "video_8gCyc4",
+        "video_ici7Hx",
+        "video_dETYAD",
+        "video_G8H8hV",
+        "video_JqhFVw"
       ],
-      "name": "t:sections.guarantees.presets.name",
+      "name": "Video Carousel",
       "settings": {
-        "layout": "default",
-        "column_alignment": "left",
-        "horizontal_content": false,
-        "full_width": false,
-        "show_divider": false,
-        "columns_desktop": 3,
-        "heading": "Guarantees",
-        "heading_size": "h1",
-        "heading_tag": "h2",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "use_custom_colors": false,
-        "colors_icon": "#ffffff",
-        "colors_text": "#1a1b18",
-        "colors_background": "#ffffff",
-        "gradient_background": "",
-        "padding_top": 36,
-        "padding_bottom": 64
+        "heading": "Watch and discover",
+        "button_action": "view",
+        "view_label": "Shop",
+        "add_label": "Add",
+        "autoplay": true,
+        "show_sound": true,
+        "desktop_columns": 4,
+        "desktop_width_percent": 100,
+        "pad": 64,
+        "heading_size": 32,
+        "mobile_heading_size": 24,
+        "caption_size": 16,
+        "card_gap": 12,
+        "card_radius": 16,
+        "play_size": 56,
+        "shade": 80,
+        "bg": "#ffffff",
+        "heading_color": "#222222",
+        "text_color": "#3d3d3d",
+        "arrow_background": "#3d3d3d",
+        "arrow_color": "#ffffff",
+        "play_background": "#ffffff",
+        "play_color": "#222222",
+        "placeholder_color": "#2b2826",
+        "focus_color": "#55705a",
+        "product_background": "#ffffff",
+        "product_text": "#222222",
+        "button_background": "#222222",
+        "button_text": "#ffffff"
+      }
+    },
+    "faq_accordion_JTjPpg": {
+      "type": "faq-accordion",
+      "blocks": {
+        "question_XAy3hf": {
+          "type": "question",
+          "settings": {
+            "question": "How do I use the mask?",
+            "answer": "<p>Apply to damp skin, leave for 15 minutes, then peel off. Use twice a week.</p>",
+            "block_bg_color": ""
+          }
+        },
+        "question_n6pUti": {
+          "type": "question",
+          "settings": {
+            "question": "What does it do?",
+            "answer": "<p>Lifts oil and debris from congested pores with 2% BHA, then calms the skin with aloe vera.</p>",
+            "block_bg_color": ""
+          }
+        },
+        "question_qByWMm": {
+          "type": "question",
+          "settings": {
+            "question": "Is it suitable for all skin types?",
+            "answer": "<p>Yes, it's fragrance-free and safe for most skin types. If you have very sensitive skin, patch test first.</p>",
+            "block_bg_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "question_XAy3hf",
+        "question_n6pUti",
+        "question_qByWMm"
+      ],
+      "name": "FAQ accordion",
+      "settings": {
+        "heading": "FAQs",
+        "show_badge": true,
+        "badge_text": "<p>Please read our <a href=\"/pages/faq\">FAQs</a> page to find out more.</p>",
+        "page_bg_color": "#FFFFFF",
+        "card_color": "#141414",
+        "border_color": "#2A2A2A",
+        "heading_color": "#FFFFFF",
+        "question_color": "#F5F5F5",
+        "answer_color": "#ABABAB",
+        "icon_color": "#FFFFFF",
+        "badge_bg_color": "#1F1F1F",
+        "badge_text_color": "#B7B7C3",
+        "badge_link_color": "#FFFFFF"
       }
     }
   },
@@ -350,8 +391,8 @@
     "featured_product_RCYCaB",
     "featured_collection_pFtVJA",
     "wavy_marquee_HiRyQj",
-    "scrolling_promotion_yJEgih",
     "faq_VkHiGm",
-    "guarantees_QbnCCW"
+    "video_carousel_a8KbjJ",
+    "faq_accordion_JTjPpg"
   ]
 }
