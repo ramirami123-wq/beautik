@@ -1,0 +1,362 @@
+{%- liquid
+  assign cols = section.settings.desktop_columns
+  assign gaps_total = cols | minus: 1 | times: section.settings.card_gap
+-%}
+
+<style>
+  #hm-feed-{{ section.id }} { background: {{ section.settings.bg }}; padding: {{ section.settings.pad }}px 24px; }
+  #hm-feed-{{ section.id }} .hm-feed { display: block; width: {{ section.settings.desktop_width_percent }}%; max-width: 100%; margin: 0 auto; color: {{ section.settings.text_color }}; }
+  #hm-feed-{{ section.id }} .hm-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  #hm-feed-{{ section.id }} .hm-heading { margin: 0; color: {{ section.settings.heading_color }}; font-size: {{ section.settings.heading_size }}px; line-height: 1.2; }
+  #hm-feed-{{ section.id }} .hm-controls { display: flex; gap: 8px; flex-shrink: 0; margin-left: auto; }
+  #hm-feed-{{ section.id }} .hm-arrow { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: {{ section.settings.arrow_background }}; color: {{ section.settings.arrow_color }}; cursor: pointer; transition: opacity .2s, transform .2s; }
+  #hm-feed-{{ section.id }} .hm-arrow svg { width: 18px; height: 18px; display: block; }
+  #hm-feed-{{ section.id }} .hm-arrow:hover:not(:disabled) { transform: scale(1.06); }
+  #hm-feed-{{ section.id }} .hm-arrow:disabled { opacity: .35; cursor: not-allowed; }
+  #hm-feed-{{ section.id }} .hm-product a:focus-visible,
+  #hm-feed-{{ section.id }} .hm-product button:focus-visible,
+  #hm-feed-{{ section.id }} .hm-arrow:focus-visible,
+  #hm-feed-{{ section.id }} .hm-play:focus-visible,
+  #hm-feed-{{ section.id }} .hm-sound:focus-visible,
+  #hm-feed-{{ section.id }} .hm-track:focus-visible { outline: 3px solid {{ section.settings.focus_color }}; outline-offset: 3px; }
+  #hm-feed-{{ section.id }} .hm-track { display: flex; gap: {{ section.settings.card_gap }}px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  #hm-feed-{{ section.id }} .hm-track::-webkit-scrollbar { display: none; }
+  #hm-feed-{{ section.id }} .hm-card { position: relative; flex: 0 0 calc((100% - {{ gaps_total }}px) / {{ cols }}); aspect-ratio: 9 / 14; overflow: hidden; border-radius: {{ section.settings.card_radius }}px; background: {{ section.settings.placeholder_color }}; scroll-snap-align: start; }
+  #hm-feed-{{ section.id }} .hm-card video,
+  #hm-feed-{{ section.id }} .hm-placeholder { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  #hm-feed-{{ section.id }} .hm-card video { cursor: pointer; }
+  #hm-feed-{{ section.id }} .hm-placeholder { display: flex; align-items: center; justify-content: center; color: #666666; }
+  #hm-feed-{{ section.id }} .hm-placeholder svg { width: 60%; height: 60%; }
+  #hm-feed-{{ section.id }} .hm-shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.08) 35%, rgba(0,0,0,{{ section.settings.shade | divided_by: 100.0 }}) 100%); pointer-events: none; }
+  #hm-feed-{{ section.id }} .hm-play { position: absolute; top: 50%; left: 50%; display: flex; align-items: center; justify-content: center; width: {{ section.settings.play_size }}px; height: {{ section.settings.play_size }}px; padding: 0; border: 0; border-radius: 50%; background: {{ section.settings.play_background }}; color: {{ section.settings.play_color }}; transform: translate(-50%, -50%); cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.3); transition: opacity .25s, transform .2s; z-index: 2; }
+  #hm-feed-{{ section.id }} .hm-play:hover { transform: translate(-50%, -50%) scale(1.08); }
+  #hm-feed-{{ section.id }} .hm-play svg { width: 24px; height: 24px; display: block; fill: currentColor; }
+  #hm-feed-{{ section.id }} .hm-play .hm-ico-play { margin-left: 3px; }
+  #hm-feed-{{ section.id }} .hm-play .hm-ico-pause { display: none; }
+  #hm-feed-{{ section.id }} .hm-card.is-playing .hm-play { opacity: 0; pointer-events: none; }
+  #hm-feed-{{ section.id }} .hm-sound { position: absolute; top: 12px; right: 12px; display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: {{ section.settings.play_background }}; color: {{ section.settings.play_color }}; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.3); transition: transform .2s; z-index: 2; }
+  #hm-feed-{{ section.id }} .hm-sound:hover { transform: scale(1.08); }
+  #hm-feed-{{ section.id }} .hm-sound svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #hm-feed-{{ section.id }} .hm-sound .hm-ico-on { display: none; }
+  #hm-feed-{{ section.id }} .hm-card.is-unmuted .hm-sound .hm-ico-on { display: block; }
+  #hm-feed-{{ section.id }} .hm-card.is-unmuted .hm-sound .hm-ico-off { display: none; }
+  #hm-feed-{{ section.id }}.hm-auto .hm-sound { display: flex; }
+  #hm-feed-{{ section.id }}.hm-auto .hm-play { opacity: 0; pointer-events: none; }
+  #hm-feed-{{ section.id }}.hm-auto .hm-card.is-playing .hm-play .hm-ico-play { display: none; }
+  #hm-feed-{{ section.id }}.hm-auto .hm-card.is-playing .hm-play .hm-ico-pause { display: block; }
+  #hm-feed-{{ section.id }}.hm-auto .hm-card.is-paused .hm-play { opacity: 1; pointer-events: auto; }
+  #hm-feed-{{ section.id }}.hm-auto .hm-play:focus-visible { opacity: 1; }
+  #hm-feed-{{ section.id }} .hm-bottom { position: absolute; right: 10px; bottom: 10px; left: 10px; display: flex; flex-direction: column; gap: 10px; z-index: 1; pointer-events: none; }
+  #hm-feed-{{ section.id }} .hm-caption { margin: 0; padding: 0 6px; color: #ffffff; font-size: {{ section.settings.caption_size }}px; font-weight: 600; line-height: 1.35; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
+  #hm-feed-{{ section.id }} .hm-product { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: {{ section.settings.card_radius | at_most: 14 }}px; background: {{ section.settings.product_background }}; color: {{ section.settings.product_text }}; pointer-events: auto; container-type: inline-size; }
+  #hm-feed-{{ section.id }} .hm-product-row { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; color: inherit; text-decoration: none; }
+  #hm-feed-{{ section.id }} .hm-product img, #hm-feed-{{ section.id }} .hm-product-row svg { width: 48px; height: 48px; flex: 0 0 48px; border-radius: 8px; object-fit: cover; }
+  #hm-feed-{{ section.id }} .hm-product-info { display: block; min-width: 0; }
+  #hm-feed-{{ section.id }} .hm-product-title { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; font-weight: 600; line-height: 1.3; }
+  #hm-feed-{{ section.id }} .hm-product-price { display: block; font-size: 13px; line-height: 1.4; }
+  #hm-feed-{{ section.id }} .hm-product-price s { margin-left: 6px; opacity: .55; }
+  #hm-feed-{{ section.id }} .hm-product-btn { flex-shrink: 0; box-sizing: border-box; min-height: 34px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: {{ section.settings.button_background }}; color: {{ section.settings.button_text }}; font: inherit; font-size: 12px; font-weight: 700; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; }
+  #hm-feed-{{ section.id }} .hm-product-btn:disabled { opacity: .5; cursor: default; }
+  @media screen and (max-width: 749px) {
+    #hm-feed-{{ section.id }} .hm-product img, #hm-feed-{{ section.id }} .hm-product-row svg { width: 40px; height: 40px; flex-basis: 40px; }
+  }
+  #hm-feed-{{ section.id }} .hm-empty { text-align: center; padding: 48px 16px; font-size: 16px; }
+  #hm-feed-{{ section.id }}.hm-no-scroll .hm-controls { display: none; }
+  @media screen and (max-width: 749px) {
+    #hm-feed-{{ section.id }} { padding: {{ section.settings.pad | times: 0.6 | round }}px 16px; }
+    #hm-feed-{{ section.id }} .hm-card { flex-basis: calc((100% - {{ section.settings.card_gap }}px) / 2); }
+    #hm-feed-{{ section.id }} .hm-heading { font-size: {{ section.settings.mobile_heading_size }}px; }
+  }
+  @media screen and (max-width: 480px) {
+    #hm-feed-{{ section.id }} .hm-card { flex-basis: 82%; }
+    #hm-feed-{{ section.id }} .hm-controls { display: none; }
+  }
+  @supports (container-type: inline-size) {
+    #hm-feed-{{ section.id }} .hm-product { display: block; }
+    #hm-feed-{{ section.id }} .hm-product-btn { width: 100%; margin-top: 8px; }
+    @container (min-width: 250px) {
+      #hm-feed-{{ section.id }} .hm-inner { display: flex; align-items: center; gap: 10px; }
+      #hm-feed-{{ section.id }} .hm-product-btn { width: auto; margin-top: 0; }
+    }
+  }
+  #hm-feed-{{ section.id }} .hm-card.has-product .hm-play { top: 38%; }
+</style>
+
+<div id="hm-feed-{{ section.id }}" data-autoplay="{{ section.settings.autoplay }}">
+  <div class="hm-feed">
+    {%- if section.settings.heading != blank or section.blocks.size > 1 -%}
+      <div class="hm-header">
+        {%- if section.settings.heading != blank -%}<h2 class="hm-heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        {%- if section.blocks.size > 1 -%}
+          <div class="hm-controls">
+            <button class="hm-arrow" type="button" data-direction="prev" aria-label="Previous videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="hm-arrow" type="button" data-direction="next" aria-label="Next videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.blocks.size == 0 -%}
+      <p class="hm-empty">Add video blocks in the theme editor.</p>
+    {%- else -%}
+      <div class="hm-track" data-track tabindex="0" role="region" aria-label="{{ section.settings.heading | default: 'Videos' | escape }}">
+        {%- for block in section.blocks -%}
+          {%- assign video = block.settings.video -%}
+          {%- assign caption = block.settings.caption -%}
+          {%- if video != blank or request.design_mode -%}
+            <article class="hm-card{% if block.settings.product != blank %} has-product{% endif %}" {{ block.shopify_attributes }}>
+              {%- if video != blank -%}
+                <video preload="metadata" playsinline loop {% if video.preview_image %}poster="{{ video.preview_image | image_url: width: 800 }}"{% endif %} aria-label="{{ caption | escape }}">
+                  {%- for source in video.sources -%}
+                    {%- if source.format == 'mp4' -%}<source src="{{ source.url }}" type="{{ source.mime_type }}">{%- endif -%}
+                  {%- endfor -%}
+                </video>
+                <div class="hm-shade"></div>
+                <button class="hm-play" type="button" data-n="{{ forloop.index }}" aria-label="Play video {{ forloop.index }}"><svg class="hm-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg><svg class="hm-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg></button>
+                {%- if section.settings.show_sound -%}
+                  <button class="hm-sound" type="button" aria-label="Turn sound on"><svg class="hm-ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"></path><path d="M22 9l-6 6M16 9l6 6"></path></svg><svg class="hm-ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg></button>
+                {%- endif -%}
+              {%- else -%}
+                <div class="hm-placeholder">{{ 'image' | placeholder_svg_tag }}</div>
+                <div class="hm-shade"></div>
+              {%- endif -%}
+              {%- assign product = block.settings.product -%}
+              {%- if caption != blank or product != blank -%}
+                <div class="hm-bottom">
+                  {%- if caption != blank -%}<p class="hm-caption">{{ caption | escape }}</p>{%- endif -%}
+                  {%- if product != blank -%}
+                    {%- assign variant = product.selected_or_first_available_variant -%}
+                    <div class="hm-product">
+                      <div class="hm-inner">
+                        <a class="hm-product-row" href="{{ product.url }}">
+                          {%- if product.featured_image -%}
+                            {{ product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', width: 48, height: 48, alt: '' }}
+                          {%- else -%}
+                            {{ 'product-1' | placeholder_svg_tag }}
+                          {%- endif -%}
+                          <span class="hm-product-info">
+                            <span class="hm-product-title">{{ product.title | escape }}</span>
+                            <span class="hm-product-price">
+                              {%- if product.price_varies -%}From {{ product.price_min | money }}{%- else -%}{{ variant.price | money }}{%- if variant.compare_at_price > variant.price -%}<s>{{ variant.compare_at_price | money }}</s>{%- endif -%}{%- endif -%}
+                            </span>
+                          </span>
+                        </a>
+                        {%- unless product.available -%}
+                          <button class="hm-product-btn" type="button" disabled>Sold out</button>
+                        {%- else -%}
+                          {%- if section.settings.button_action == 'cart' and product.has_only_default_variant -%}
+                            <button class="hm-product-btn" type="button" data-add="{{ variant.id }}" aria-label="{{ section.settings.add_label | escape }}: {{ product.title | escape }}">{{ section.settings.add_label | escape }}</button>
+                          {%- else -%}
+                            <a class="hm-product-btn" href="{{ product.url }}" aria-label="{{ section.settings.view_label | escape }}: {{ product.title | escape }}">{{ section.settings.view_label | escape }}</a>
+                          {%- endif -%}
+                        {%- endunless -%}
+                      </div>
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </article>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('hm-feed-{{ section.id }}');
+    if (!root || root.getAttribute('data-ready')) return;
+    root.setAttribute('data-ready', '1');
+
+    /* Add to cart without leaving the page. After adding, the button turns into a cart link. */
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-add]');
+      if (!b) return;
+      if (b.getAttribute('data-added')) { window.location.href = '{{ routes.cart_url }}'; return; }
+      var label = b.textContent;
+      b.disabled = true;
+      fetch('{{ routes.cart_add_url }}.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ items: [{ id: Number(b.getAttribute('data-add')), quantity: 1 }] })
+      }).then(function (r) {
+        if (!r.ok) throw new Error();
+        b.disabled = false;
+        b.setAttribute('data-added', '1');
+        b.setAttribute('aria-label', 'View cart');
+        b.textContent = 'View cart';
+      }).catch(function () {
+        b.textContent = 'Try again';
+        b.disabled = false;
+        setTimeout(function () { b.textContent = label; }, 2000);
+      });
+    });
+    var track = root.querySelector('[data-track]');
+    if (!track) return;
+    var arrows = root.querySelectorAll('[data-direction]');
+    var cards = root.querySelectorAll('.hm-card');
+    var gap = {{ section.settings.card_gap }};
+
+    /* Autoplay is muted, and only on while the setting is on and the visitor has not asked their device for reduced motion. */
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var auto = root.getAttribute('data-autoplay') === 'true' && !reduced;
+    var VISIBLE = 0.35;
+    var items = [];
+    if (auto) root.classList.add('hm-auto');
+
+    function update() {
+      root.classList.toggle('hm-no-scroll', track.scrollWidth <= track.clientWidth + 2);
+      arrows.forEach(function (b) {
+        if (b.getAttribute('data-direction') === 'prev') b.disabled = track.scrollLeft <= 2;
+        else b.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      });
+    }
+    arrows.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var distance = cards.length ? cards[0].getBoundingClientRect().width + gap : 300;
+        track.scrollBy({ left: (b.getAttribute('data-direction') === 'next' ? 1 : -1) * distance, behavior: 'smooth' });
+      });
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+
+    function setMuted(item, muted) {
+      item.video.muted = muted;
+      item.card.classList.toggle('is-unmuted', !muted);
+      if (item.sound) item.sound.setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off');
+    }
+    function setLabel(item) {
+      item.btn.setAttribute('aria-label', (item.video.paused ? 'Play video ' : 'Pause video ') + item.n);
+    }
+    function start(item) {
+      var p = item.video.play();
+      if (p && p.catch) p.catch(function (err) {
+        /* The browser refused (data saver, low power mode). Show the play button so a tap can start it. */
+        if (err && err.name === 'NotAllowedError') item.card.classList.add('is-paused');
+      });
+    }
+
+    cards.forEach(function (card) {
+      var video = card.querySelector('video');
+      var btn = card.querySelector('.hm-play');
+      if (!video || !btn) return;
+      var item = { card: card, video: video, btn: btn, sound: card.querySelector('.hm-sound'), n: btn.getAttribute('data-n') || '', userPaused: false };
+      items.push(item);
+      card.hmItem = item;
+
+      function toggle() {
+        if (video.paused) {
+          item.userPaused = false;
+          card.classList.remove('is-paused');
+          if (!auto) items.forEach(function (o) { if (o !== item && !o.video.paused) o.video.pause(); });
+          start(item);
+        } else {
+          item.userPaused = true;
+          video.pause();
+          if (auto) card.classList.add('is-paused');
+        }
+      }
+      btn.addEventListener('click', toggle);
+      video.addEventListener('click', toggle);
+      video.addEventListener('play', function () { card.classList.add('is-playing'); card.classList.remove('is-paused'); setLabel(item); });
+      ['pause', 'ended'].forEach(function (ev) {
+        video.addEventListener(ev, function () { card.classList.remove('is-playing'); setLabel(item); });
+      });
+      if (item.sound) {
+        item.sound.addEventListener('click', function () {
+          var unmute = video.muted;
+          items.forEach(function (o) { if (o !== item) setMuted(o, true); });
+          setMuted(item, !unmute);
+        });
+      }
+    });
+
+    if (auto) {
+      items.forEach(function (item) { item.video.defaultMuted = true; setMuted(item, true); });
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            var item = en.target.hmItem;
+            if (!item) return;
+            if (en.intersectionRatio >= VISIBLE) { if (!item.userPaused && item.video.paused) start(item); }
+            else if (!item.video.paused) item.video.pause();
+          });
+        }, { threshold: [0, VISIBLE, 0.6, 1] });
+        items.forEach(function (item) { io.observe(item.card); });
+      } else {
+        items.forEach(start);
+      }
+    }
+    update();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Video Carousel",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Watch and discover" },
+    { "type": "header", "content": "Products" },
+    { "type": "select", "id": "button_action", "label": "Product button", "options": [ { "value": "view", "label": "Open product page" }, { "value": "cart", "label": "Add to cart" } ], "default": "view", "info": "Pick a product inside each video block. Products with options always open the product page." },
+    { "type": "text", "id": "view_label", "label": "View button text", "default": "Shop" },
+    { "type": "text", "id": "add_label", "label": "Add to cart button text", "default": "Add" },
+    { "type": "header", "content": "Playback" },
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay videos", "default": true, "info": "Videos play muted while they are on screen and pause when scrolled away. Tapping a video pauses it. Visitors who have reduced motion turned on get a play button instead." },
+    { "type": "checkbox", "id": "show_sound", "label": "Show sound button", "default": true, "info": "A small speaker button on each video lets visitors turn the sound on. Only one video has sound at a time." },
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "desktop_columns", "label": "Videos per row (desktop)", "min": 2, "max": 6, "step": 1, "default": 4 },
+    { "type": "range", "id": "desktop_width_percent", "label": "Desktop width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "range", "id": "pad", "label": "Vertical padding", "min": 0, "max": 144, "step": 8, "unit": "px", "default": 64 },
+    { "type": "header", "content": "Style" },
+    { "type": "range", "id": "heading_size", "label": "Heading size", "min": 16, "max": 56, "step": 2, "unit": "px", "default": 32 },
+    { "type": "range", "id": "mobile_heading_size", "label": "Mobile heading size", "min": 14, "max": 32, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "caption_size", "label": "Caption size", "min": 12, "max": 24, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "card_gap", "label": "Card spacing", "min": 0, "max": 32, "step": 4, "unit": "px", "default": 12 },
+    { "type": "range", "id": "card_radius", "label": "Card radius", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "play_size", "label": "Play button size", "min": 36, "max": 80, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "shade", "label": "Dark overlay behind captions", "min": 20, "max": 90, "step": 10, "unit": "%", "default": 80, "info": "Raise this if the white caption is hard to read." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg", "label": "Section background", "default": "#ffffff" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#222222" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#3d3d3d" },
+    { "type": "color", "id": "arrow_background", "label": "Arrow background", "default": "#3d3d3d" },
+    { "type": "color", "id": "arrow_color", "label": "Arrow icon", "default": "#ffffff" },
+    { "type": "color", "id": "play_background", "label": "Play and sound button background", "default": "#ffffff" },
+    { "type": "color", "id": "play_color", "label": "Play and sound button icon", "default": "#222222" },
+    { "type": "color", "id": "placeholder_color", "label": "Card background (while loading)", "default": "#2b2826" },
+    { "type": "color", "id": "focus_color", "label": "Focus outline", "default": "#55705a" },
+    { "type": "color", "id": "product_background", "label": "Product card background", "default": "#ffffff" },
+    { "type": "color", "id": "product_text", "label": "Product card text", "default": "#222222" },
+    { "type": "color", "id": "button_background", "label": "Product button", "default": "#222222" },
+    { "type": "color", "id": "button_text", "label": "Product button text", "default": "#ffffff" }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video", "info": "Upload from Shopify Files. Short vertical clips work best." },
+        { "type": "text", "id": "caption", "label": "Caption", "default": "New arrivals" },
+        { "type": "product", "id": "product", "label": "Linked product" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Video Carousel",
+      "blocks": [
+        { "type": "video", "settings": { "caption": "New arrivals" } },
+        { "type": "video", "settings": { "caption": "Behind the scenes" } },
+        { "type": "video", "settings": { "caption": "Customer favorites" } },
+        { "type": "video", "settings": { "caption": "See it in action" } },
+        { "type": "video", "settings": { "caption": "Find your fit" } },
+        { "type": "video", "settings": { "caption": "Little home edit" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
