@@ -1,0 +1,149 @@
+{%- liquid
+  assign s = section.settings
+  assign id = section.id
+-%}
+<style>
+  #wm-{{ id }} { background: {{ s.bg_color }}; padding: {{ s.padding }}px 0; overflow: hidden; }
+  #wm-{{ id }} svg { display: block; width: 100%; overflow: hidden; }
+  #wm-{{ id }} .wm-band { fill: none; stroke: {{ s.band_color }}; stroke-width: {{ s.thickness }}; }
+  #wm-{{ id }} text {
+    fill: {{ s.text_color }};
+    font-family: {% if s.theme_font %}inherit{% else %}Arial, Helvetica, sans-serif{% endif %};
+    font-weight: 700;
+    font-size: {{ s.font_size }}px;
+    letter-spacing: {{ s.spacing }}px;
+    {% if s.uppercase %}text-transform: uppercase;{% endif %}
+  }
+  @media screen and (max-width: 749px) {
+    #wm-{{ id }} text { font-size: {{ s.font_size | times: 0.8 }}px; }
+    #wm-{{ id }} .wm-band { stroke-width: {{ s.thickness | times: 0.8 }}; }
+  }
+</style>
+
+<div id="wm-{{ id }}">
+  <svg aria-hidden="true">
+    <path class="wm-band" id="wm-path-{{ id }}"></path>
+    <text dy=".35em"><textPath href="#wm-path-{{ id }}"></textPath></text>
+    <text class="wm-measure" visibility="hidden" x="0" y="-100"></text>
+  </svg>
+  <span class="visually-hidden">{% for block in section.blocks %}{{ block.settings.text | escape }}. {% endfor %}</span>
+  {%- for block in section.blocks -%}
+    <span class="wm-phrase" hidden {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>
+  {%- endfor -%}
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('wm-{{ id }}');
+  var svg = root.querySelector('svg');
+  var path = root.querySelector('.wm-band');
+  var textPath = root.querySelector('textPath');
+  var measure = root.querySelector('.wm-measure');
+  var phrases = [].map.call(root.querySelectorAll('.wm-phrase'), function (el) { return el.textContent.trim(); }).filter(Boolean);
+  var cfg = {
+    amp: {{ s.height }}, wave: {{ s.wavelength }}, thick: {{ s.thickness }},
+    speed: {{ s.speed }}, dir: {{ s.direction }}, hover: {{ s.pause_hover }},
+    sep: {{ s.separator | json }}
+  };
+  var unit = 0, offset = 0, last = 0, raf = 0, paused = false, seen = true, width = 0;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!phrases.length) return;
+
+  function build() {
+    width = root.clientWidth;
+    if (!width) return;
+    var small = width < 750 ? 0.7 : 1;
+    var amp = cfg.amp * small, len = cfg.wave * small, half = len / 2;
+    var mid = amp + cfg.thick / 2 + 4, h = mid * 2;
+    svg.setAttribute('height', h);
+    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + h);
+
+    var x = -len, up = true, d = 'M' + x + ' ' + (mid + amp);
+    while (x < width + len) {
+      var y1 = up ? mid + amp : mid - amp, y2 = up ? mid - amp : mid + amp;
+      d += ' C' + (x + half * 0.36) + ' ' + y1 + ' ' + (x + half * 0.64) + ' ' + y2 + ' ' + (x + half) + ' ' + y2;
+      x += half; up = !up;
+    }
+    path.setAttribute('d', d);
+
+    var gap = '\u00a0' + cfg.sep + '\u00a0';
+    var one = phrases.join(gap).replace(/ /g, '\u00a0') + gap;
+    measure.textContent = one;
+    unit = measure.getComputedTextLength();
+    if (!unit) return;
+    textPath.textContent = new Array(Math.ceil(path.getTotalLength() / unit) + 3).join(one);
+    place();
+  }
+
+  function place() {
+    var o = ((offset % unit) + unit) % unit;
+    textPath.setAttribute('startOffset', o - unit);
+  }
+
+  function tick(t) {
+    var dt = last ? Math.min((t - last) / 1000, 0.05) : 0;
+    last = t;
+    if (!paused && unit) { offset += cfg.dir * cfg.speed * dt; place(); }
+    raf = requestAnimationFrame(tick);
+  }
+
+  function run() {
+    if (!still && seen && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+  }
+
+  build();
+  if (document.fonts) document.fonts.ready.then(build);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(function () { if (root.clientWidth !== width) build(); }).observe(root);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      seen = e[0].isIntersecting;
+      if (seen) run(); else { cancelAnimationFrame(raf); raf = 0; }
+    }).observe(root);
+  }
+  if (cfg.hover) {
+    root.addEventListener('mouseenter', function () { paused = true; });
+    root.addEventListener('mouseleave', function () { paused = false; });
+  }
+  run();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Wavy Marquee",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "separator", "label": "Separator", "default": "-" },
+    { "type": "range", "id": "font_size", "label": "Font size", "min": 10, "max": 48, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "spacing", "label": "Letter spacing", "min": 0, "max": 10, "step": 0.5, "unit": "px", "default": 3 },
+    { "type": "checkbox", "id": "uppercase", "label": "All capitals", "default": true },
+    { "type": "checkbox", "id": "theme_font", "label": "Use theme font", "default": false },
+    { "type": "header", "content": "Wave" },
+    { "type": "range", "id": "height", "label": "Wave height", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 28 },
+    { "type": "range", "id": "wavelength", "label": "Wave length", "min": 200, "max": 1200, "step": 20, "unit": "px", "default": 520 },
+    { "type": "range", "id": "thickness", "label": "Ribbon thickness", "min": 20, "max": 100, "step": 2, "unit": "px", "default": 42 },
+    { "type": "header", "content": "Motion" },
+    { "type": "range", "id": "speed", "label": "Speed (pixels per second)", "min": 0, "max": 300, "step": 10, "default": 90 },
+    { "type": "select", "id": "direction", "label": "Direction", "options": [ { "value": "-1", "label": "Left" }, { "value": "1", "label": "Right" } ], "default": "-1" },
+    { "type": "checkbox", "id": "pause_hover", "label": "Pause on hover", "default": false },
+    { "type": "header", "content": "Colors and spacing" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#F4F5F1" },
+    { "type": "color", "id": "band_color", "label": "Ribbon", "default": "#EBCBE0" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#3A2A38" },
+    { "type": "range", "id": "padding", "label": "Vertical padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 28 }
+  ],
+  "blocks": [
+    { "type": "phrase", "name": "Phrase", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Your phrase" } ] }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    { "name": "Wavy Marquee", "blocks": [
+      { "type": "phrase", "settings": { "text": "Good hair" } },
+      { "type": "phrase", "settings": { "text": "Great confidence" } }
+    ] }
+  ]
+}
+{% endschema %}
