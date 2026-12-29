@@ -62,7 +62,7 @@
         "custom_liquid_H9DXEK": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "<div class=\"lash-features-wrap\">\n  <div class=\"lash-features-grid\">\n\n    <div class=\"lash-feature-item\">\n      <div class=\"lash-feature-icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <circle cx=\"12\" cy=\"13.5\" r=\"7.5\"/>\n          <line x1=\"9.5\" y1=\"3\" x2=\"14.5\" y2=\"3\"/>\n          <line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"6\"/>\n          <line x1=\"17.5\" y1=\"7\" x2=\"19.5\" y2=\"5.5\"/>\n          <polyline points=\"12 10 12 13.5 14.5 15\"/>\n        </svg>\n      </div>\n      <span class=\"lash-feature-text\">Heats in 20 Seconds</span>\n    </div>\n\n    <div class=\"lash-feature-item\">\n      <div class=\"lash-feature-icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <path d=\"M10 13.8V5a2 2 0 1 1 4 0v8.8a3.8 3.8 0 1 1-4 0Z\"/>\n          <line x1=\"12\" y1=\"10.5\" x2=\"12\" y2=\"16.5\"/>\n          <circle cx=\"12\" cy=\"17\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/>\n          <line x1=\"16.5\" y1=\"7\" x2=\"19\" y2=\"7\"/>\n          <line x1=\"16.5\" y1=\"10.5\" x2=\"19\" y2=\"10.5\"/>\n        </svg>\n      </div>\n      <span class=\"lash-feature-text\">2 Heat Settings</span>\n    </div>\n\n    <div class=\"lash-feature-item\">\n      <div class=\"lash-feature-icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <path d=\"M12 2.5L4.5 5.8v5.5c0 5 3.2 8.7 7.5 10.2 4.3-1.5 7.5-5.2 7.5-10.2V5.8L12 2.5Z\"/>\n          <polyline points=\"8.7 12.2 11 14.5 15.5 9.8\"/>\n        </svg>\n      </div>\n      <span class=\"lash-feature-text\">Anti-Scalding Comb</span>\n    </div>\n\n    <div class=\"lash-feature-item\">\n      <div class=\"lash-feature-icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <path d=\"M3.5 15.5c4.5-3.2 12.5-3.2 17 0\"/>\n          <path d=\"M6.5 13.7C5.8 11.4 5.2 10 4 8.8\"/>\n          <path d=\"M9.2 12.9C8.9 10.2 8.7 8.4 8 6.8\"/>\n          <path d=\"M12 12.6C12 9.9 12.2 8 12.5 6.2\"/>\n          <path d=\"M14.8 12.9C15.2 10.2 15.7 8.4 16.5 6.8\"/>\n          <path d=\"M17.5 13.7C18.3 11.4 19 10 20.2 8.8\"/>\n        </svg>\n      </div>\n      <span class=\"lash-feature-text\">Long-Lasting Curl</span>\n    </div>\n\n    <div class=\"lash-feature-item\">\n      <div class=\"lash-feature-icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <path d=\"M8.5 15.5C6.5 11.5 9.5 4.5 19.5 4.5c0 10-7 13-11 11Z\"/>\n          <path d=\"M4.5 19.5L14 10\"/>\n        </svg>\n      </div>\n      <span class=\"lash-feature-text\">No Pinching or Damage</span>\n    </div>\n\n    <div class=\"lash-feature-item\">\n      <div class=\"lash-feature-icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <path d=\"M10 4l1.7 5.3L17 11l-5.3 1.7L10 18l-1.7-5.3L3 11l5.3-1.7L10 4Z\"/>\n          <path d=\"M18.5 3.5l.7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7.7-2.3Z\"/>\n          <circle cx=\"17.5\" cy=\"18\" r=\"1\"/>\n        </svg>\n      </div>\n      <span class=\"lash-feature-text\">Easy Glide Application</span>\n    </div>\n\n    <div class=\"lash-feature-item\">\n      <div class=\"lash-feature-icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <circle cx=\"9.2\" cy=\"14\" r=\"5.2\"/>\n          <circle cx=\"14.8\" cy=\"10\" r=\"5.2\"/>\n        </svg>\n      </div>\n      <span class=\"lash-feature-text\">2-in-1 Lash &amp; Brow Tool</span>\n    </div>\n\n    <div class=\"lash-feature-item\">\n      <div class=\"lash-feature-icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <path d=\"M17.2 3.8l3 3L9.5 17.5l-4.2 1.2 1.2-4.2L17.2 3.8Z\"/>\n          <line x1=\"6.5\" y1=\"14.5\" x2=\"9.5\" y2=\"17.5\"/>\n          <line x1=\"14.7\" y1=\"6.3\" x2=\"17.7\" y2=\"9.3\"/>\n        </svg>\n      </div>\n      <span class=\"lash-feature-text\">Precision Hair Trimming</span>\n    </div>\n\n  </div>\n</div>\n\n<style>\n  .lash-features-wrap {\n    --lf-icon-color: #AC5752;\n    --lf-text-color: #1A1A1A;\n    --lf-bg-color: transparent;\n    --lf-max-width: 920px;\n\n    box-sizing: border-box;\n    container-type: inline-size;\n    width: 100%;\n    max-width: var(--lf-max-width);\n    margin: 0 auto;\n    padding: 18px 12px;\n    background-color: var(--lf-bg-color);\n  }\n\n  .lash-features-wrap *,\n  .lash-features-wrap *::before,\n  .lash-features-wrap *::after {\n    box-sizing: border-box;\n  }\n\n  .lash-features-grid {\n    display: grid;\n    grid-template-columns: repeat(4, minmax(0, 1fr));\n    gap: 28px 24px;\n    align-items: center;\n  }\n\n  .lash-feature-item {\n    display: flex;\n    align-items: center;\n    gap: 12px;\n    min-width: 0;\n  }\n\n  .lash-feature-icon {\n    width: 28px;\n    height: 28px;\n    color: var(--lf-icon-color);\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    flex-shrink: 0;\n  }\n\n  .lash-feature-icon svg {\n    width: 100%;\n    height: 100%;\n    display: block;\n  }\n\n  .lash-feature-text {\n    font-family: inherit;\n    font-size: 14.5px;\n    font-weight: 500;\n    line-height: 1.3;\n    color: var(--lf-text-color);\n    overflow-wrap: break-word;\n  }\n\n  /* Drops cleanly to 2x4 inside narrow product columns or mobile screens */\n  @container (max-width: 680px) {\n    .lash-features-grid {\n      grid-template-columns: repeat(2, minmax(0, 1fr));\n      gap: 22px 16px;\n    }\n\n    .lash-feature-icon {\n      width: 24px;\n      height: 24px;\n    }\n\n    .lash-feature-text {\n      font-size: 13.5px;\n    }\n  }\n\n  @media (max-width: 749px) {\n    .lash-features-grid {\n      grid-template-columns: repeat(2, minmax(0, 1fr));\n      gap: 22px 16px;\n    }\n\n    .lash-feature-icon {\n      width: 24px;\n      height: 24px;\n    }\n\n    .lash-feature-text {\n      font-size: 13.5px;\n    }\n  }\n</style>"
+            "custom_liquid": "<div class=\"lash-features-wrap\">\n  <div class=\"lash-features-grid\">\n\n    <div class=\"lash-feature-item\">\n      <div class=\"lash-feature-icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <circle cx=\"12\" cy=\"13.5\" r=\"7.5\"/>\n          <line x1=\"9.5\" y1=\"3\" x2=\"14.5\" y2=\"3\"/>\n          <line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"6\"/>\n          <line x1=\"17.5\" y1=\"7\" x2=\"19.5\" y2=\"5.5\"/>\n          <polyline points=\"12 10 12 13.5 14.5 15\"/>\n        </svg>\n      </div>\n      <span class=\"lash-feature-text\">Heats in 20 Seconds</span>\n    </div>\n\n    <div class=\"lash-feature-item\">\n      <div class=\"lash-feature-icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <path d=\"M10 13.8V5a2 2 0 1 1 4 0v8.8a3.8 3.8 0 1 1-4 0Z\"/>\n          <line x1=\"12\" y1=\"10.5\" x2=\"12\" y2=\"16.5\"/>\n          <circle cx=\"12\" cy=\"17\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/>\n          <line x1=\"16.5\" y1=\"7\" x2=\"19\" y2=\"7\"/>\n          <line x1=\"16.5\" y1=\"10.5\" x2=\"19\" y2=\"10.5\"/>\n        </svg>\n      </div>\n      <span class=\"lash-feature-text\">2 Heat Settings</span>\n    </div>\n\n    <div class=\"lash-feature-item\">\n      <div class=\"lash-feature-icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <path d=\"M12 2.5L4.5 5.8v5.5c0 5 3.2 8.7 7.5 10.2 4.3-1.5 7.5-5.2 7.5-10.2V5.8L12 2.5Z\"/>\n          <polyline points=\"8.7 12.2 11 14.5 15.5 9.8\"/>\n        </svg>\n      </div>\n      <span class=\"lash-feature-text\">Anti-Scalding Comb</span>\n    </div>\n\n    <div class=\"lash-feature-item\">\n      <div class=\"lash-feature-icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <path d=\"M3.5 15.5c4.5-3.2 12.5-3.2 17 0\"/>\n          <path d=\"M6.5 13.7C5.8 11.4 5.2 10 4 8.8\"/>\n          <path d=\"M9.2 12.9C8.9 10.2 8.7 8.4 8 6.8\"/>\n          <path d=\"M12 12.6C12 9.9 12.2 8 12.5 6.2\"/>\n          <path d=\"M14.8 12.9C15.2 10.2 15.7 8.4 16.5 6.8\"/>\n          <path d=\"M17.5 13.7C18.3 11.4 19 10 20.2 8.8\"/>\n        </svg>\n      </div>\n      <span class=\"lash-feature-text\">Long-Lasting Curl</span>\n    </div>\n\n    <div class=\"lash-feature-item\">\n      <div class=\"lash-feature-icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <path d=\"M8.5 15.5C6.5 11.5 9.5 4.5 19.5 4.5c0 10-7 13-11 11Z\"/>\n          <path d=\"M4.5 19.5L14 10\"/>\n        </svg>\n      </div>\n      <span class=\"lash-feature-text\">No Pinching or Damage</span>\n    </div>\n\n    <div class=\"lash-feature-item\">\n      <div class=\"lash-feature-icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <path d=\"M10 4l1.7 5.3L17 11l-5.3 1.7L10 18l-1.7-5.3L3 11l5.3-1.7L10 4Z\"/>\n          <path d=\"M18.5 3.5l.7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7.7-2.3Z\"/>\n          <circle cx=\"17.5\" cy=\"18\" r=\"1\"/>\n        </svg>\n      </div>\n      <span class=\"lash-feature-text\">Easy Glide Application</span>\n    </div>\n\n    <div class=\"lash-feature-item\">\n      <div class=\"lash-feature-icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <circle cx=\"9.2\" cy=\"14\" r=\"5.2\"/>\n          <circle cx=\"14.8\" cy=\"10\" r=\"5.2\"/>\n        </svg>\n      </div>\n      <span class=\"lash-feature-text\">2-in-1 Lash &amp; Brow Tool</span>\n    </div>\n\n    <div class=\"lash-feature-item\">\n      <div class=\"lash-feature-icon\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <path d=\"M17.2 3.8l3 3L9.5 17.5l-4.2 1.2 1.2-4.2L17.2 3.8Z\"/>\n          <line x1=\"6.5\" y1=\"14.5\" x2=\"9.5\" y2=\"17.5\"/>\n          <line x1=\"14.7\" y1=\"6.3\" x2=\"17.7\" y2=\"9.3\"/>\n        </svg>\n      </div>\n      <span class=\"lash-feature-text\">Precision Hair Trimming</span>\n    </div>\n\n  </div>\n</div>\n\n<style>\n  .lash-features-wrap {\n    --lf-icon-color: #CEB474;\n    --lf-text-color: #1A1A1A;\n    --lf-bg-color: transparent;\n    --lf-max-width: 920px;\n\n    box-sizing: border-box;\n    container-type: inline-size;\n    width: 100%;\n    max-width: var(--lf-max-width);\n    margin: 0 auto;\n    padding: 18px 12px;\n    background-color: var(--lf-bg-color);\n  }\n\n  .lash-features-wrap *,\n  .lash-features-wrap *::before,\n  .lash-features-wrap *::after {\n    box-sizing: border-box;\n  }\n\n  .lash-features-grid {\n    display: grid;\n    grid-template-columns: repeat(4, minmax(0, 1fr));\n    gap: 28px 24px;\n    align-items: center;\n  }\n\n  .lash-feature-item {\n    display: flex;\n    align-items: center;\n    gap: 12px;\n    min-width: 0;\n  }\n\n  .lash-feature-icon {\n    width: 28px;\n    height: 28px;\n    color: var(--lf-icon-color);\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    flex-shrink: 0;\n  }\n\n  .lash-feature-icon svg {\n    width: 100%;\n    height: 100%;\n    display: block;\n  }\n\n  .lash-feature-text {\n    font-family: inherit;\n    font-size: 14.5px;\n    font-weight: 500;\n    line-height: 1.3;\n    color: var(--lf-text-color);\n    overflow-wrap: break-word;\n  }\n\n  /* Drops cleanly to 2x4 inside narrow product columns or mobile screens */\n  @container (max-width: 680px) {\n    .lash-features-grid {\n      grid-template-columns: repeat(2, minmax(0, 1fr));\n      gap: 22px 16px;\n    }\n\n    .lash-feature-icon {\n      width: 24px;\n      height: 24px;\n    }\n\n    .lash-feature-text {\n      font-size: 13.5px;\n    }\n  }\n\n  @media (max-width: 749px) {\n    .lash-features-grid {\n      grid-template-columns: repeat(2, minmax(0, 1fr));\n      gap: 22px 16px;\n    }\n\n    .lash-feature-icon {\n      width: 24px;\n      height: 24px;\n    }\n\n    .lash-feature-text {\n      font-size: 13.5px;\n    }\n  }\n</style>"
           }
         },
         "custom_liquid_txi7np": {
@@ -145,6 +145,91 @@
         "show_mobile_thumbnails": true,
         "padding_top": 28,
         "padding_bottom": 72
+      }
+    },
+    "scrolling_comp_tNAHFH": {
+      "type": "scrolling-comp",
+      "blocks": {
+        "comparison_k6rYYp": {
+          "type": "comparison",
+          "settings": {
+            "before_image": "shopify://shop_images/Screenshot_2026-12-30_002358.png",
+            "after_image": "shopify://shop_images/Screenshot_2026-12-30_002354.png"
+          }
+        },
+        "comparison_PrrWU9": {
+          "type": "comparison",
+          "settings": {
+            "before_image": "shopify://shop_images/Screenshot_2026-12-30_002337.png",
+            "after_image": "shopify://shop_images/Screenshot_2026-12-30_002344.png"
+          }
+        },
+        "comparison_k9bAVe": {
+          "type": "comparison",
+          "settings": {
+            "before_image": "shopify://shop_images/Screenshot_2026-12-30_002315.png",
+            "after_image": "shopify://shop_images/Screenshot_2026-12-30_002323.png"
+          }
+        },
+        "comparison_M7HdFx": {
+          "type": "comparison",
+          "settings": {
+            "before_image": "shopify://shop_images/Screenshot_2026-12-30_002445.png",
+            "after_image": "shopify://shop_images/Screenshot_2026-12-30_002449.png"
+          }
+        }
+      },
+      "block_order": [
+        "comparison_k6rYYp",
+        "comparison_PrrWU9",
+        "comparison_k9bAVe",
+        "comparison_M7HdFx"
+      ],
+      "name": "Scrolling comparision",
+      "settings": {
+        "full_width": true,
+        "show_top_line": false,
+        "heading": "",
+        "background_color": "#FFFFFF",
+        "heading_color": "#000000",
+        "heading_size": 22,
+        "mobile_heading_size": 20,
+        "heading_spacing": 18,
+        "mobile_heading_spacing": 16,
+        "card_width": 280,
+        "mobile_card_width": 270,
+        "card_ratio": "4 / 5",
+        "gap": 14,
+        "mobile_gap": 14,
+        "radius": 18,
+        "mobile_radius": 18,
+        "divider_width": 12,
+        "divider_area_width": 56,
+        "divider_extend": 14,
+        "divider_radius": 50,
+        "divider_line_top_color": "#CEB474",
+        "divider_line_middle_color": "#CEB474",
+        "divider_line_bottom_color": "#CEB474",
+        "divider_border_width": 1,
+        "divider_border_color": "#CEB474",
+        "divider_inner_highlight": 6,
+        "divider_glow_color": "#CEB474",
+        "divider_glow_opacity": 65,
+        "divider_glow_width": 44,
+        "divider_glow_blur": 15,
+        "divider_shadow_color": "#CEB474",
+        "divider_shadow_opacity": 85,
+        "divider_shadow_blur": 28,
+        "divider_shadow_spread": 4,
+        "divider_shadow_blur_2": 60,
+        "divider_shadow_spread_2": 10,
+        "speed": 28,
+        "direction": "right",
+        "pause_on_hover": false,
+        "padding_top": 28,
+        "padding_bottom": 32,
+        "mobile_padding_top": 24,
+        "mobile_padding_bottom": 28
       }
     },
     "product-recommendations": {
@@ -534,6 +619,7 @@
   "order": [
     "empty-space",
     "main",
+    "scrolling_comp_tNAHFH",
     "product-recommendations",
     "scrolling_promotion_z47dKa",
     "image_with_text_h9WHFX",
