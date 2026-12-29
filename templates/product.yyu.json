@@ -26,6 +26,12 @@
             "custom_liquid": "<style>\n  .star-review-wrapper {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    flex-shrink: 0;\n  }\n\n  .star-icons svg {\n    width: 20px;\n    height: 20px;\n    fill: black; /* Your deep red color */\n  }\n\n  .review-text {\n    font-size: 16px;\n    font-weight: 500;\n    color: #333;\n    white-space: nowrap;\n  }\n\n  @media (max-width: 480px) {\n    .star-review-wrapper {\n      flex-direction: row;\n      justify-content: center;\n    }\n\n    .review-text {\n      font-size: 15px;\n    }\n  }\n</style>\n\n<div class=\"star-review-wrapper\">\n  <div class=\"star-icons\">\n    <!-- 5 Rounded Stars -->\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z\"/></svg>\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z\"/></svg>\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z\"/></svg>\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z\"/></svg>\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z\"/></svg>\n  </div>\n  <div class=\"review-text\">\n    <strong>5</strong> by <strong>194+</strong> Customers\n  </div>\n</div>"
           }
         },
+        "custom_liquid_VRErfn": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": ""
+          }
+        },
         "title": {
           "type": "title",
           "settings": {
@@ -114,6 +120,7 @@
       },
       "block_order": [
         "custom_liquid_Q4eMAn",
+        "custom_liquid_VRErfn",
         "title",
         "rating",
         "price",
@@ -201,7 +208,7 @@
         "full_width": true,
         "show_top_line": false,
         "heading": "",
-        "background_color": "#FFFFFF",
+        "background_color": "#ffffff",
         "heading_color": "#000000",
         "heading_size": 22,
         "mobile_heading_size": 20,
@@ -218,17 +225,17 @@
         "divider_area_width": 56,
         "divider_extend": 14,
         "divider_radius": 50,
-        "divider_line_top_color": "#CEB474",
-        "divider_line_middle_color": "#CEB474",
-        "divider_line_bottom_color": "#CEB474",
+        "divider_line_top_color": "#ceb474",
+        "divider_line_middle_color": "#ceb474",
+        "divider_line_bottom_color": "#ceb474",
         "divider_border_width": 1,
-        "divider_border_color": "#CEB474",
+        "divider_border_color": "#ceb474",
         "divider_inner_highlight": 6,
-        "divider_glow_color": "#CEB474",
+        "divider_glow_color": "#ceb474",
         "divider_glow_opacity": 65,
         "divider_glow_width": 44,
         "divider_glow_blur": 15,
-        "divider_shadow_color": "#CEB474",
+        "divider_shadow_color": "#ceb474",
         "divider_shadow_opacity": 85,
         "divider_shadow_blur": 28,
         "divider_shadow_spread": 4,
@@ -321,15 +328,15 @@
         "stat_padding": 28,
         "stat_gap": 40,
         "heading_spacing": 48,
-        "color_bg": "#FFFFFF",
+        "color_bg": "#ffffff",
         "color_eyebrow": "#b3541e",
         "color_heading": "#080808",
-        "color_number": "#CEB474",
+        "color_number": "#ceb474",
         "color_text": "#1c1c1c",
         "color_muted": "#6b6b6b",
         "color_divider": "#e7e2dc",
         "color_button_bg": "#111111",
-        "color_button_text": "#CEB474",
+        "color_button_text": "#ceb474",
         "container_width": 1400,
         "column_gap": 80,
         "content_max_width": 780,
@@ -638,16 +645,16 @@
         "heading": "FAQs",
         "show_badge": false,
         "badge_text": "<p>Please read our <a href=\"/pages/faq\">FAQs</a> page to find out more.</p>",
-        "page_bg_color": "#FFFFFF",
+        "page_bg_color": "#ffffff",
         "card_color": "#141414",
-        "border_color": "#2A2A2A",
-        "heading_color": "#FFFFFF",
-        "question_color": "#F5F5F5",
-        "answer_color": "#ABABAB",
-        "icon_color": "#FFFFFF",
-        "badge_bg_color": "#1F1F1F",
-        "badge_text_color": "#B7B7C3",
-        "badge_link_color": "#FFFFFF"
+        "border_color": "#2a2a2a",
+        "heading_color": "#ffffff",
+        "question_color": "#f5f5f5",
+        "answer_color": "#ababab",
+        "icon_color": "#ffffff",
+        "badge_bg_color": "#1f1f1f",
+        "badge_text_color": "#b7b7c3",
+        "badge_link_color": "#ffffff"
       }
     },
     "1775152125fc7bdaef": {
