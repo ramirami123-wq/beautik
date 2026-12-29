@@ -252,7 +252,7 @@
             "number": "97",
             "prefix": "",
             "suffix": "%",
-            "text": "felt it was so lightweight, it was like wearing nothing at all.*"
+            "text": "&nbsp;Love the effortless styling experience.&nbsp;"
           }
         },
         "stat_PAbkyn": {
@@ -261,7 +261,7 @@
             "number": "95",
             "prefix": "",
             "suffix": "%",
-            "text": "noticed visibly smoother skin within the first week.*"
+            "text": "Prefer having two functions in one device.&nbsp;"
           }
         },
         "stat_icdCKB": {
@@ -270,7 +270,7 @@
             "number": "90",
             "prefix": "",
             "suffix": "%",
-            "text": "said their skin stayed hydrated, smooth and fresh all day.*"
+            "text": "&nbsp;Love the convenience of an all-in-one beauty to&nbsp;"
           }
         }
       },
@@ -282,6 +282,7 @@
       "name": "Proven results",
       "settings": {
         "media_type": "video",
+        "video": "shopify://files/videos/ssstik.io_1798584604619.mp4",
         "video_autoplay": true,
         "video_loop": true,
         "video_controls": false,
@@ -292,14 +293,14 @@
         "media_ratio_mobile": "4/5",
         "mobile_media_position": "top",
         "media_radius": 16,
-        "eyebrow": "Proven results",
-        "heading": "Proven on real skin.",
+        "eyebrow": "",
+        "heading": "Proven in real life",
         "heading_tag": "h2",
-        "guarantee": "30-day money back guarantee. Try it risk-free.",
+        "guarantee": "",
         "guarantee_bold": true,
         "footnote": "*Based on a consumer use survey of 100 women aged 25–69 after 4 weeks of daily use.",
-        "button_label": "",
-        "button_link": "",
+        "button_label": "Buy Now",
+        "button_link": "shopify://products/two-in-one-eyelash-curling-eyebrow-shaping",
         "button_style": "solid",
         "button_radius": 30,
         "heading_font_source": "theme_heading",
@@ -322,13 +323,13 @@
         "heading_spacing": 48,
         "color_bg": "#FFFFFF",
         "color_eyebrow": "#b3541e",
-        "color_heading": "#111111",
-        "color_number": "#b3541e",
+        "color_heading": "#080808",
+        "color_number": "#CEB474",
         "color_text": "#1c1c1c",
         "color_muted": "#6b6b6b",
         "color_divider": "#e7e2dc",
         "color_button_bg": "#111111",
-        "color_button_text": "#ffffff",
+        "color_button_text": "#CEB474",
         "container_width": 1400,
         "column_gap": 80,
         "content_max_width": 780,
@@ -384,6 +385,72 @@
         "show_divider": false,
         "padding_top": 36,
         "padding_bottom": 36
+      }
+    },
+    "video_carousel_j3XaKj": {
+      "type": "video-carousel",
+      "blocks": {
+        "video_yzBVyp": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/ssstik.io_1798484467183.mp4",
+            "caption": "",
+            "product": "two-in-one-eyelash-curling-eyebrow-shaping"
+          }
+        },
+        "video_6AaLht": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/ssstik.io_1798484409593.mp4",
+            "caption": "",
+            "product": "two-in-one-eyelash-curling-eyebrow-shaping"
+          }
+        },
+        "video_dM3nDf": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/ssstik.io_1798484392678.mp4",
+            "caption": "",
+            "product": "two-in-one-eyelash-curling-eyebrow-shaping"
+          }
+        }
+      },
+      "block_order": [
+        "video_yzBVyp",
+        "video_6AaLht",
+        "video_dM3nDf"
+      ],
+      "name": "Video Carousel",
+      "settings": {
+        "heading": "",
+        "button_action": "view",
+        "view_label": "Shop",
+        "add_label": "Add",
+        "autoplay": true,
+        "show_sound": true,
+        "desktop_columns": 4,
+        "desktop_width_percent": 100,
+        "pad": 64,
+        "heading_size": 32,
+        "mobile_heading_size": 24,
+        "caption_size": 16,
+        "card_gap": 12,
+        "card_radius": 16,
+        "play_size": 56,
+        "shade": 80,
+        "bg": "#ffffff",
+        "heading_color": "#222222",
+        "text_color": "#3d3d3d",
+        "arrow_background": "#3d3d3d",
+        "arrow_color": "#ffffff",
+        "play_background": "#ffffff",
+        "play_color": "#222222",
+        "placeholder_color": "#2b2826",
+        "focus_color": "#55705a",
+        "product_background": "#ffffff",
+        "product_text": "#222222",
+        "button_background": "#222222",
+        "button_text": "#ffffff"
       }
     },
     "product-recommendations": {
@@ -476,64 +543,6 @@
         "gradient_background": "",
         "padding_top": 16,
         "padding_bottom": 16
-      }
-    },
-    "image_with_text_QgbMDM": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_tALbLw": {
-          "type": "heading",
-          "settings": {
-            "heading": "Smart Design, Stunning Results",
-            "heading_size": "h1",
-            "heading_tag": "h2"
-          }
-        },
-        "text_Rh9bLj": {
-          "type": "text",
-          "settings": {
-            "text": "<p><br/>With its dual-head functionality and gentle heating technology, this device gives you precision and comfort in every use. Designed for convenience, it helps you look polished anytime, anywhere.<br/><br/></p>",
-            "text_size": "typeset2",
-            "secondary_color": false
-          }
-        },
-        "custom_liquid_j4J8NA": {
-          "type": "custom_liquid",
-          "settings": {
-            "custom_liquid": "<div style=\"margin: 30px 0;\">\n  <h3 style=\"font-size: 18px; margin-bottom: 20px; text-align: center; font-weight: 600; letter-spacing: 0.5px;\">Why Choose Beautik?</h3>\n  \n  <div style=\"display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; max-width: 600px; margin: 0 auto;\">\n    \n    <div style=\"padding: 18px 14px; border: 1px solid #e8e8e8; border-radius: 12px; text-align: center;\">\n      <div style=\"font-size: 28px; margin-bottom: 8px;\">🎒</div>\n      <div style=\"font-weight: 600; font-size: 14px; margin-bottom: 4px;\">Portable & Compact</div>\n      <div style=\"font-size: 12px; color: #777; line-height: 1.5;\">Travel-Friendly<br>Not Bulky</div>\n    </div>\n    \n    <div style=\"padding: 18px 14px; border: 1px solid #e8e8e8; border-radius: 12px; text-align: center;\">\n      <div style=\"font-size: 28px; margin-bottom: 8px;\">🛡️</div>\n      <div style=\"font-weight: 600; font-size: 14px; margin-bottom: 4px;\">Safe & Gentle</div>\n      <div style=\"font-size: 12px; color: #777; line-height: 1.5;\">Skin-Friendly<br>No Pulling</div>\n    </div>\n    \n    <div style=\"padding: 18px 14px; border: 1px solid #e8e8e8; border-radius: 12px; text-align: center;\">\n      <div style=\"font-size: 28px; margin-bottom: 8px;\">🔋</div>\n      <div style=\"font-weight: 600; font-size: 14px; margin-bottom: 4px;\">USB Rechargeable</div>\n      <div style=\"font-size: 12px; color: #777; line-height: 1.5;\">Cordless<br>Travel Ready</div>\n    </div>\n    \n  </div>\n</div>"
-          }
-        }
-      },
-      "block_order": [
-        "heading_tALbLw",
-        "text_Rh9bLj",
-        "custom_liquid_j4J8NA"
-      ],
-      "name": "t:sections.image-with-text.presets.name",
-      "settings": {
-        "image": "shopify://shop_images/bes66.jpg",
-        "image_position": "center center",
-        "layout": "image_first",
-        "text_box_position": "middle",
-        "text_alignment": "left",
-        "image_ratio": "650px",
-        "enlarge_content": false,
-        "full_width": false,
-        "show_divider": false,
-        "image_behavior": "none",
-        "mobile_layout": "image_first",
-        "mobile_text_alignment": "left",
-        "mobile_image_ratio": "auto",
-        "enable_video_looping": false,
-        "video_url": "",
-        "use_custom_colors": false,
-        "colors_button_label": "#ffffff",
-        "colors_button_background": "#1a1b18",
-        "colors_text": "#212326",
-        "colors_background": "#ffffff",
-        "gradient_background": "",
-        "padding_top": 36,
-        "padding_bottom": 36
       }
     },
     "blocks_8dT8XJ": {
@@ -711,10 +720,10 @@
     "video_stats_B3ndWU",
     "rich_text_cn4bwT",
     "custom_liquid_JfqeJQ",
+    "video_carousel_j3XaKj",
     "product-recommendations",
     "scrolling_promotion_z47dKa",
     "scrolling_promotion_MaPTiF",
-    "image_with_text_QgbMDM",
     "blocks_8dT8XJ",
     "faq_accordion_UWYkan",
     "1775152125fc7bdaef",
