@@ -27,11 +27,11 @@
         "payment_enable": true,
         "show_policy": false,
         "copyright_text": "All rights reserved",
-        "colors_text": "#ffffff",
-        "colors_heading": "#ffffff",
+        "colors_text": "#CEB474",
+        "colors_heading": "#CEB474",
         "colors_link": "#ffffff",
         "colors_border": "#ffffff",
-        "colors_background": "#212326",
+        "colors_background": "#000000",
         "gradient_background": ""
       }
     }

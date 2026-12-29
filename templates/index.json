@@ -233,29 +233,13 @@
             "caption": "",
             "product": "two-in-one-eyelash-curling-eyebrow-shaping"
           }
-        },
-        "video_G8H8hV": {
-          "type": "video",
-          "settings": {
-            "caption": "Find your fit",
-            "product": ""
-          }
-        },
-        "video_JqhFVw": {
-          "type": "video",
-          "settings": {
-            "caption": "Little home edit",
-            "product": ""
-          }
         }
       },
       "block_order": [
         "video_XAnDdX",
         "video_8gCyc4",
         "video_ici7Hx",
-        "video_dETYAD",
-        "video_G8H8hV",
-        "video_JqhFVw"
+        "video_dETYAD"
       ],
       "name": "Video Carousel",
       "settings": {
@@ -333,6 +317,7 @@
       "type": "scroll-reveal-photo",
       "name": "Scroll reveal photo",
       "settings": {
+        "image": "shopify://shop_images/bylashbabe.jpg",
         "height_mobile": 45,
         "height_desktop": 70,
         "focus": "center",
@@ -347,24 +332,24 @@
         "question_XAy3hf": {
           "type": "question",
           "settings": {
-            "question": "How long does shipping take?",
-            "answer": "<p>Shipping typically takes 5–7 business days depending on your location. You will receive a tracking number once your order has been shipped.</p><p>Please note that pre-order items require additional processing time, and shipping may take approximately 20–25 business days.</p>",
+            "question": "How do I use the mask?",
+            "answer": "<p>Apply to damp skin, leave for 15 minutes, then peel off. Use twice a week.</p>",
             "block_bg_color": ""
           }
         },
         "question_n6pUti": {
           "type": "question",
           "settings": {
-            "question": "Is the product safe to use?",
-            "answer": "<p>Yes, our products are designed with safety in mind. Please follow the instructions provided to ensure the best and safest results.</p>",
+            "question": "What does it do?",
+            "answer": "<p>Lifts oil and debris from congested pores with 2% BHA, then calms the skin with aloe vera.</p>",
             "block_bg_color": ""
           }
         },
         "question_qByWMm": {
           "type": "question",
           "settings": {
-            "question": "How can I contact customer support?",
-            "answer": "<p>You can reach our support team via WhatsApp (+961 81516059) and we’ll get back to you as soon as possible.</p>",
+            "question": "Is it suitable for all skin types?",
+            "answer": "<p>Yes, it's fragrance-free and safe for most skin types. If you have very sensitive skin, patch test first.</p>",
             "block_bg_color": ""
           }
         }
