@@ -1,0 +1,48 @@
+{%- assign s = section.settings -%}
+{%- assign id = section.id -%}
+<style>
+  #srp-{{ id }} { position: relative; height: {{ s.height_mobile }}vh; -webkit-clip-path: inset(0); clip-path: inset(0); background: {{ s.bg }}; }
+  #srp-{{ id }} .srp-fixed { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }
+  #srp-{{ id }} picture, #srp-{{ id }} img, #srp-{{ id }} svg { display: block; width: 100%; height: 100%; }
+  #srp-{{ id }} img { object-fit: cover; object-position: {{ s.focus }}; }
+  #srp-{{ id }} .srp-link { position: absolute; inset: 0; z-index: 1; }
+  @media screen and (min-width: 750px) {
+    #srp-{{ id }} { height: {{ s.height_desktop }}vh; }
+  }
+</style>
+
+<div id="srp-{{ id }}">
+  <div class="srp-fixed">
+    {%- if s.image != blank -%}
+      <picture>
+        {%- if s.image_mobile != blank -%}
+          <source media="(max-width: 749px)" srcset="{{ s.image_mobile | image_url: width: 1200 }}">
+        {%- endif -%}
+        <img src="{{ s.image | image_url: width: 2400 }}" alt="{{ s.image.alt | default: s.alt | escape }}" loading="lazy">
+      </picture>
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag }}
+    {%- endif -%}
+  </div>
+  {%- if s.link != blank -%}
+    <a class="srp-link" href="{{ s.link }}" aria-label="{{ s.alt | default: 'Shop now' | escape }}"></a>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Scroll reveal photo",
+  "tag": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "A tall photo works best on phones." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Phone photo (optional)", "info": "Portrait, about 1080 x 1920. Keep text near the middle." },
+    { "type": "range", "id": "height_mobile", "label": "Window height on phones", "min": 30, "max": 90, "step": 5, "unit": "vh", "default": 45 },
+    { "type": "range", "id": "height_desktop", "label": "Window height on computers", "min": 30, "max": 100, "step": 5, "unit": "vh", "default": 70 },
+    { "type": "select", "id": "focus", "label": "Keep this part in view", "default": "center", "options": [ { "value": "top", "label": "Top" }, { "value": "center", "label": "Center" }, { "value": "bottom", "label": "Bottom" } ] },
+    { "type": "url", "id": "link", "label": "Link when tapped (optional)" },
+    { "type": "text", "id": "alt", "label": "Photo description" },
+    { "type": "color", "id": "bg", "label": "Background while loading", "default": "#f4f1ee" }
+  ],
+  "presets": [ { "name": "Scroll reveal photo" } ]
+}
+{% endschema %}
