@@ -9,25 +9,6 @@
  */
 {
   "sections": {
-    "rich-text-0": {
-      "type": "rich-text",
-      "settings": {
-        "text_alignment": "left",
-        "mobile_text_alignment": "left",
-        "horizontal_content": false,
-        "narrow": true,
-        "show_divider": false,
-        "use_custom_colors": false,
-        "colors_button_label": "#ffffff",
-        "colors_button_background": "#1a1b18",
-        "colors_text": "#212326",
-        "colors_background": "#ffffff",
-        "colors_highlight": "#bbff00",
-        "gradient_background": "",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
     "main": {
       "type": "main-product",
       "blocks": {
@@ -258,70 +239,6 @@
         "padding_bottom": 36
       }
     },
-    "guarantees_E7Bwan": {
-      "type": "guarantees",
-      "blocks": {
-        "guarantee_HhyyXb": {
-          "type": "guarantee",
-          "settings": {
-            "icon": "truck",
-            "icon_size": "small",
-            "custom_icon": "",
-            "title": "DELIVERY ALL OVER LEBANON",
-            "title_size": "h4",
-            "text": ""
-          }
-        },
-        "guarantee_apcUKw": {
-          "type": "guarantee",
-          "settings": {
-            "icon": "phone",
-            "icon_size": "small",
-            "custom_icon": "",
-            "title": "24/7 SUPPORT",
-            "title_size": "h4",
-            "text": ""
-          }
-        },
-        "guarantee_PiPN3f": {
-          "type": "guarantee",
-          "settings": {
-            "icon": "check_mark",
-            "icon_size": "small",
-            "custom_icon": "",
-            "title": "Cash on delivery",
-            "title_size": "h4",
-            "text": ""
-          }
-        }
-      },
-      "block_order": [
-        "guarantee_HhyyXb",
-        "guarantee_apcUKw",
-        "guarantee_PiPN3f"
-      ],
-      "name": "t:sections.guarantees.presets.name",
-      "settings": {
-        "layout": "default",
-        "column_alignment": "left",
-        "horizontal_content": false,
-        "full_width": false,
-        "show_divider": false,
-        "columns_desktop": 4,
-        "heading": "Guarantees",
-        "heading_size": "h1",
-        "heading_tag": "h2",
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
-        "use_custom_colors": false,
-        "colors_icon": "#ffffff",
-        "colors_text": "#1a1b18",
-        "colors_background": "#ffffff",
-        "gradient_background": "",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
     "testimonials": {
       "type": "testimonials",
       "blocks": {
@@ -389,13 +306,11 @@
     }
   },
   "order": [
-    "rich-text-0",
     "main",
     "product-details",
     "product-recommendations",
     "collage",
     "image_with_text_pHMMGG",
-    "guarantees_E7Bwan",
     "testimonials"
   ]
 }
