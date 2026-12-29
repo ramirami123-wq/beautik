@@ -153,11 +153,11 @@
         "title_size": 22,
         "radius": 0,
         "padding": 48,
-        "bg": "#F0F0F0",
+        "bg": "#FFFFFF",
         "text": "#000000",
-        "button_bg": "#FFD4EC",
+        "button_bg": "#ffd4ec",
         "button_text": "#000000",
-        "star": "#FFBDE0"
+        "star": "#ffbde0"
       }
     },
     "wavy_marquee_HiRyQj": {
@@ -193,53 +193,10 @@
         "speed": 90,
         "direction": "-1",
         "pause_hover": false,
-        "bg_color": "#f4f5f1",
-        "band_color": "#ebcbe0",
-        "text_color": "#3a2a38",
+        "bg_color": "#FFFFFF",
+        "band_color": "#000000",
+        "text_color": "#CEB474",
         "padding": 28
-      }
-    },
-    "faq_VkHiGm": {
-      "type": "faq",
-      "blocks": {
-        "question_yNkDQY": {
-          "type": "question",
-          "settings": {
-            "title": "How long does shipping take?",
-            "text": "<p>Shipping typically takes 5–7 business days depending on your location. You will receive a tracking number once your order has been shipped.</p><p>Please note that pre-order items require additional processing time, and shipping may take approximately 20–25 business days.</p>"
-          }
-        },
-        "question_YmRBPG": {
-          "type": "question",
-          "settings": {
-            "title": "Is the product safe to use?",
-            "text": "<p>Yes, our products are designed with safety in mind. Please follow the instructions provided to ensure the best and safest results.</p>"
-          }
-        },
-        "question_9WMfD8": {
-          "type": "question",
-          "settings": {
-            "title": "How can I contact customer support?",
-            "text": "<p>You can reach our support team via WhatsApp (+961 81516059) and we’ll get back to you as soon as possible.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "question_yNkDQY",
-        "question_YmRBPG",
-        "question_9WMfD8"
-      ],
-      "name": "t:sections.faq.presets.name",
-      "settings": {
-        "narrow": false,
-        "secondary_background": false,
-        "show_divider": false,
-        "heading": "FAQs",
-        "heading_size": "h1",
-        "heading_alignment": "left",
-        "heading_tag": "h2",
-        "padding_top": 36,
-        "padding_bottom": 36
       }
     },
     "video_carousel_a8KbjJ": {
@@ -333,6 +290,61 @@
         "button_text": "#ffffff"
       }
     },
+    "scroll_reveal_photo_kWrbr8": {
+      "type": "scroll-reveal-photo",
+      "name": "Scroll reveal photo",
+      "settings": {
+        "height_mobile": 45,
+        "height_desktop": 70,
+        "focus": "center",
+        "link": "",
+        "alt": "",
+        "bg": "#f4f1ee"
+      }
+    },
+    "faq_VkHiGm": {
+      "type": "faq",
+      "blocks": {
+        "question_yNkDQY": {
+          "type": "question",
+          "settings": {
+            "title": "How long does shipping take?",
+            "text": "<p>Shipping typically takes 5–7 business days depending on your location. You will receive a tracking number once your order has been shipped.</p><p>Please note that pre-order items require additional processing time, and shipping may take approximately 20–25 business days.</p>"
+          }
+        },
+        "question_YmRBPG": {
+          "type": "question",
+          "settings": {
+            "title": "Is the product safe to use?",
+            "text": "<p>Yes, our products are designed with safety in mind. Please follow the instructions provided to ensure the best and safest results.</p>"
+          }
+        },
+        "question_9WMfD8": {
+          "type": "question",
+          "settings": {
+            "title": "How can I contact customer support?",
+            "text": "<p>You can reach our support team via WhatsApp (+961 81516059) and we’ll get back to you as soon as possible.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_yNkDQY",
+        "question_YmRBPG",
+        "question_9WMfD8"
+      ],
+      "name": "t:sections.faq.presets.name",
+      "settings": {
+        "narrow": false,
+        "secondary_background": false,
+        "show_divider": false,
+        "heading": "FAQs",
+        "heading_size": "h1",
+        "heading_alignment": "left",
+        "heading_tag": "h2",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "faq_accordion_JTjPpg": {
       "type": "faq-accordion",
       "blocks": {
@@ -389,8 +401,9 @@
     "featured_product_RCYCaB",
     "collection_grid_Bjtjbn",
     "wavy_marquee_HiRyQj",
-    "faq_VkHiGm",
     "video_carousel_a8KbjJ",
+    "scroll_reveal_photo_kWrbr8",
+    "faq_VkHiGm",
     "faq_accordion_JTjPpg"
   ]
 }
