@@ -141,6 +141,72 @@
         "padding_bottom": 36
       }
     },
+    "video_carousel_m93hGt": {
+      "type": "video-carousel",
+      "blocks": {
+        "video_mNEmpp": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/ssstik.io_1798571890580.mp4",
+            "caption": "",
+            "product": "make-up-brush-cleaner"
+          }
+        },
+        "video_c9WyUb": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/ssstik.io_1798571755689.mp4",
+            "caption": "",
+            "product": "make-up-brush-cleaner"
+          }
+        },
+        "video_KwqPC8": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/ssstik.io_1798571906427.mp4",
+            "caption": "",
+            "product": "make-up-brush-cleaner"
+          }
+        }
+      },
+      "block_order": [
+        "video_mNEmpp",
+        "video_c9WyUb",
+        "video_KwqPC8"
+      ],
+      "name": "Video Carousel",
+      "settings": {
+        "heading": "",
+        "button_action": "view",
+        "view_label": "Shop",
+        "add_label": "Add",
+        "autoplay": true,
+        "show_sound": true,
+        "desktop_columns": 4,
+        "desktop_width_percent": 100,
+        "pad": 64,
+        "heading_size": 32,
+        "mobile_heading_size": 24,
+        "caption_size": 16,
+        "card_gap": 12,
+        "card_radius": 16,
+        "play_size": 56,
+        "shade": 80,
+        "bg": "#ffffff",
+        "heading_color": "#222222",
+        "text_color": "#3d3d3d",
+        "arrow_background": "#3d3d3d",
+        "arrow_color": "#ffffff",
+        "play_background": "#ffffff",
+        "play_color": "#222222",
+        "placeholder_color": "#2b2826",
+        "focus_color": "#55705a",
+        "product_background": "#ffffff",
+        "product_text": "#222222",
+        "button_background": "#222222",
+        "button_text": "#ffffff"
+      }
+    },
     "product-recommendations": {
       "type": "product-recommendations",
       "disabled": true,
@@ -237,6 +303,7 @@
     "main",
     "custom_liquid_GzHP8q",
     "custom_liquid_kDVwcG",
+    "video_carousel_m93hGt",
     "product-recommendations",
     "testimonials"
   ]
