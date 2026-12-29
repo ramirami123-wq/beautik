@@ -213,7 +213,7 @@
         "video_8gCyc4": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/ssstik.io_1798484467183.mp4",
+            "video": "shopify://files/videos/ssstik.io_1798484409593.mp4",
             "caption": "",
             "product": "two-in-one-eyelash-curling-eyebrow-shaping"
           }
@@ -326,6 +326,54 @@
         "bg": "#f4f1ee"
       }
     },
+    "collage_NdpVrn": {
+      "type": "collage",
+      "blocks": {
+        "video_PgpdiK": {
+          "type": "video",
+          "settings": {
+            "autoplay": true,
+            "enable_video_looping": true,
+            "video": "shopify://files/videos/ssstik.io_1798484467183.mp4",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+            "description": "",
+            "heading": "Video heading"
+          }
+        },
+        "product_Lwdqdm": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "second_image": false,
+            "enable_quick_view": true
+          }
+        },
+        "collection_UhCB4h": {
+          "type": "collection",
+          "settings": {
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_PgpdiK",
+        "product_Lwdqdm",
+        "collection_UhCB4h"
+      ],
+      "name": "t:sections.collage.presets.name",
+      "settings": {
+        "desktop_layout": "left",
+        "mobile_layout": "collage",
+        "apply_overlay": true,
+        "show_divider": false,
+        "heading": "Multimedia collage",
+        "heading_size": "h1",
+        "heading_alignment": "left",
+        "heading_tag": "h2",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "faq_accordion_JTjPpg": {
       "type": "faq-accordion",
       "blocks": {
@@ -385,6 +433,7 @@
     "video_carousel_a8KbjJ",
     "wavy_marquee_jEARpc",
     "scroll_reveal_photo_kWrbr8",
+    "collage_NdpVrn",
     "faq_accordion_JTjPpg"
   ]
 }
