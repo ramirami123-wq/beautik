@@ -147,6 +147,17 @@
         "padding_bottom": 72
       }
     },
+    "custom_liquid_KCFB3N": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<section class=\"lash-trust-bar\" aria-label=\"Product highlights\">\n  <div class=\"ltb-viewport\">\n    <div class=\"ltb-track\">\n\n      <!-- Primary row -->\n      <div class=\"ltb-group\">\n\n        <div class=\"ltb-item\">\n          <span class=\"ltb-icon\" aria-hidden=\"true\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n              <circle cx=\"12\" cy=\"13.5\" r=\"7.5\"/>\n              <line x1=\"9.5\" y1=\"3\" x2=\"14.5\" y2=\"3\"/>\n              <line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"6\"/>\n              <line x1=\"17.8\" y1=\"6.8\" x2=\"19.6\" y2=\"5.2\"/>\n              <polyline points=\"12 9.5 12 13.5 14.8 15\"/>\n            </svg>\n          </span>\n          <span class=\"ltb-label\">Heats in 20 Seconds</span>\n        </div>\n\n        <div class=\"ltb-item\">\n          <span class=\"ltb-icon\" aria-hidden=\"true\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n              <path d=\"M10 13.8V5a2 2 0 1 1 4 0v8.8a3.8 3.8 0 1 1-4 0Z\"/>\n              <line x1=\"12\" y1=\"10.5\" x2=\"12\" y2=\"16.5\"/>\n              <circle cx=\"12\" cy=\"17\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/>\n              <line x1=\"16.8\" y1=\"7.5\" x2=\"19.3\" y2=\"7.5\"/>\n              <line x1=\"16.8\" y1=\"11\" x2=\"19.3\" y2=\"11\"/>\n            </svg>\n          </span>\n          <span class=\"ltb-label\">2 Heat Settings</span>\n        </div>\n\n        <div class=\"ltb-item\">\n          <span class=\"ltb-icon\" aria-hidden=\"true\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n              <path d=\"M12 2.5L4.5 5.8v5.5c0 5 3.2 8.7 7.5 10.2 4.3-1.5 7.5-5.2 7.5-10.2V5.8L12 2.5Z\"/>\n              <polyline points=\"8.7 12.2 11 14.5 15.5 9.8\"/>\n            </svg>\n          </span>\n          <span class=\"ltb-label\">Anti-Scalding Comb</span>\n        </div>\n\n        <div class=\"ltb-item\">\n          <span class=\"ltb-icon\" aria-hidden=\"true\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n              <path d=\"M3.5 15.5c4.8-3.4 12.2-3.4 17 0\"/>\n              <path d=\"M6.2 13.8C5.4 11.4 4.8 10 3.6 8.8\"/>\n              <path d=\"M9 13C8.7 10.2 8.4 8.5 7.6 6.8\"/>\n              <path d=\"M12 12.6C12 9.9 12.2 8 12.4 6.2\"/>\n              <path d=\"M15 13C15.3 10.2 15.6 8.5 16.4 6.8\"/>\n              <path d=\"M17.8 13.8C18.6 11.4 19.2 10 20.4 8.8\"/>\n            </svg>\n          </span>\n          <span class=\"ltb-label\">No Pinching or Damage</span>\n        </div>\n\n        <div class=\"ltb-item\">\n          <span class=\"ltb-icon\" aria-hidden=\"true\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n              <circle cx=\"9.2\" cy=\"14\" r=\"5.2\"/>\n              <circle cx=\"14.8\" cy=\"10\" r=\"5.2\"/>\n            </svg>\n          </span>\n          <span class=\"ltb-label\">2-in-1 Lash &amp; Brow</span>\n        </div>\n\n      </div>\n\n      <!-- Duplicate row for seamless mobile ticker loop -->\n      <div class=\"ltb-group ltb-group--clone\" aria-hidden=\"true\">\n\n        <div class=\"ltb-item\">\n          <span class=\"ltb-icon\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n              <circle cx=\"12\" cy=\"13.5\" r=\"7.5\"/>\n              <line x1=\"9.5\" y1=\"3\" x2=\"14.5\" y2=\"3\"/>\n              <line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"6\"/>\n              <line x1=\"17.8\" y1=\"6.8\" x2=\"19.6\" y2=\"5.2\"/>\n              <polyline points=\"12 9.5 12 13.5 14.8 15\"/>\n            </svg>\n          </span>\n          <span class=\"ltb-label\">Heats in 20 Seconds</span>\n        </div>\n\n        <div class=\"ltb-item\">\n          <span class=\"ltb-icon\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n              <path d=\"M10 13.8V5a2 2 0 1 1 4 0v8.8a3.8 3.8 0 1 1-4 0Z\"/>\n              <line x1=\"12\" y1=\"10.5\" x2=\"12\" y2=\"16.5\"/>\n              <circle cx=\"12\" cy=\"17\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/>\n              <line x1=\"16.8\" y1=\"7.5\" x2=\"19.3\" y2=\"7.5\"/>\n              <line x1=\"16.8\" y1=\"11\" x2=\"19.3\" y2=\"11\"/>\n            </svg>\n          </span>\n          <span class=\"ltb-label\">2 Heat Settings</span>\n        </div>\n\n        <div class=\"ltb-item\">\n          <span class=\"ltb-icon\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n              <path d=\"M12 2.5L4.5 5.8v5.5c0 5 3.2 8.7 7.5 10.2 4.3-1.5 7.5-5.2 7.5-10.2V5.8L12 2.5Z\"/>\n              <polyline points=\"8.7 12.2 11 14.5 15.5 9.8\"/>\n            </svg>\n          </span>\n          <span class=\"ltb-label\">Anti-Scalding Comb</span>\n        </div>\n\n        <div class=\"ltb-item\">\n          <span class=\"ltb-icon\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n              <path d=\"M3.5 15.5c4.8-3.4 12.2-3.4 17 0\"/>\n              <path d=\"M6.2 13.8C5.4 11.4 4.8 10 3.6 8.8\"/>\n              <path d=\"M9 13C8.7 10.2 8.4 8.5 7.6 6.8\"/>\n              <path d=\"M12 12.6C12 9.9 12.2 8 12.4 6.2\"/>\n              <path d=\"M15 13C15.3 10.2 15.6 8.5 16.4 6.8\"/>\n              <path d=\"M17.8 13.8C18.6 11.4 19.2 10 20.4 8.8\"/>\n            </svg>\n          </span>\n          <span class=\"ltb-label\">No Pinching or Damage</span>\n        </div>\n\n        <div class=\"ltb-item\">\n          <span class=\"ltb-icon\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n              <circle cx=\"9.2\" cy=\"14\" r=\"5.2\"/>\n              <circle cx=\"14.8\" cy=\"10\" r=\"5.2\"/>\n            </svg>\n          </span>\n          <span class=\"ltb-label\">2-in-1 Lash &amp; Brow</span>\n        </div>\n\n      </div>\n\n    </div>\n  </div>\n</section>\n\n<style>\n  .lash-trust-bar {\n    --tb-bg: #000000;\n    --tb-text: #CEB474;\n    --tb-divider: rgba(255, 255, 255, 0.35);\n    --tb-max-width: 1320px;\n    --tb-speed: 24s;\n\n    box-sizing: border-box;\n    width: 100%;\n    background-color: var(--tb-bg);\n    color: var(--tb-text);\n    padding: 16px 0;\n  }\n\n  .lash-trust-bar *,\n  .lash-trust-bar *::before,\n  .lash-trust-bar *::after {\n    box-sizing: border-box;\n  }\n\n  .ltb-viewport {\n    width: 100%;\n    overflow: hidden;\n  }\n\n  .ltb-track {\n    display: flex;\n    justify-content: center;\n    width: 100%;\n  }\n\n  .ltb-group {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    width: 100%;\n    max-width: var(--tb-max-width);\n    padding: 0 24px;\n  }\n\n  .ltb-group--clone {\n    display: none;\n  }\n\n  .ltb-item {\n    position: relative;\n    flex: 1 1 0;\n    min-width: 0;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    gap: 10px;\n    padding: 4px 16px;\n  }\n\n  .ltb-item + .ltb-item::before {\n    content: \"\";\n    position: absolute;\n    left: 0;\n    top: 50%;\n    transform: translateY(-50%);\n    width: 1px;\n    height: 26px;\n    background-color: var(--tb-divider);\n  }\n\n  .ltb-icon {\n    width: 22px;\n    height: 22px;\n    color: var(--tb-text);\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    flex-shrink: 0;\n  }\n\n  .ltb-icon svg {\n    width: 100%;\n    height: 100%;\n    display: block;\n  }\n\n  .ltb-label {\n    font-family: inherit;\n    font-size: 12.5px;\n    font-weight: 700;\n    line-height: 1.25;\n    letter-spacing: 0.06em;\n    text-transform: uppercase;\n    color: var(--tb-text);\n  }\n\n  /* Smooth infinite marquee on tablets & mobile */\n  @media (max-width: 989px) {\n    .lash-trust-bar {\n      padding: 13px 0;\n    }\n\n    .ltb-track {\n      justify-content: flex-start;\n      width: max-content;\n      animation: ltb-marquee var(--tb-speed) linear infinite;\n      will-change: transform;\n    }\n\n    .ltb-track:hover,\n    .ltb-track:active {\n      animation-play-state: paused;\n    }\n\n    .ltb-group {\n      width: auto;\n      max-width: none;\n      flex-shrink: 0;\n      padding: 0;\n    }\n\n    .ltb-group--clone {\n      display: flex;\n    }\n\n    .ltb-item {\n      flex: 0 0 auto;\n      padding: 2px 26px;\n      white-space: nowrap;\n    }\n\n    .ltb-item + .ltb-item::before {\n      content: none;\n    }\n\n    .ltb-item::after {\n      content: \"\";\n      position: absolute;\n      right: 0;\n      top: 50%;\n      transform: translateY(-50%);\n      width: 1px;\n      height: 20px;\n      background-color: var(--tb-divider);\n    }\n\n    .ltb-label {\n      font-size: 11.5px;\n    }\n\n    .ltb-icon {\n      width: 20px;\n      height: 20px;\n    }\n  }\n\n  @keyframes ltb-marquee {\n    0% {\n      transform: translateX(0);\n    }\n    100% {\n      transform: translateX(-50%);\n    }\n  }\n\n  @media (prefers-reduced-motion: reduce) {\n    .ltb-viewport {\n      overflow-x: auto;\n    }\n    .ltb-track {\n      animation: none;\n    }\n    .ltb-group--clone {\n      display: none;\n    }\n  }\n</style>",
+        "full_width": true,
+        "show_divider": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "scrolling_comp_tNAHFH": {
       "type": "scrolling-comp",
       "blocks": {
@@ -232,6 +243,149 @@
         "mobile_padding_bottom": 28
       }
     },
+    "video_stats_B3ndWU": {
+      "type": "video-stats",
+      "blocks": {
+        "stat_dikw6k": {
+          "type": "stat",
+          "settings": {
+            "number": "97",
+            "prefix": "",
+            "suffix": "%",
+            "text": "felt it was so lightweight, it was like wearing nothing at all.*"
+          }
+        },
+        "stat_PAbkyn": {
+          "type": "stat",
+          "settings": {
+            "number": "95",
+            "prefix": "",
+            "suffix": "%",
+            "text": "noticed visibly smoother skin within the first week.*"
+          }
+        },
+        "stat_icdCKB": {
+          "type": "stat",
+          "settings": {
+            "number": "90",
+            "prefix": "",
+            "suffix": "%",
+            "text": "said their skin stayed hydrated, smooth and fresh all day.*"
+          }
+        }
+      },
+      "block_order": [
+        "stat_dikw6k",
+        "stat_PAbkyn",
+        "stat_icdCKB"
+      ],
+      "name": "Proven results",
+      "settings": {
+        "media_type": "video",
+        "video_autoplay": true,
+        "video_loop": true,
+        "video_controls": false,
+        "media_position": "left",
+        "media_width": 40,
+        "desktop_media_height": "ratio",
+        "media_ratio_desktop": "4/5",
+        "media_ratio_mobile": "4/5",
+        "mobile_media_position": "top",
+        "media_radius": 16,
+        "eyebrow": "Proven results",
+        "heading": "Proven on real skin.",
+        "heading_tag": "h2",
+        "guarantee": "30-day money back guarantee. Try it risk-free.",
+        "guarantee_bold": true,
+        "footnote": "*Based on a consumer use survey of 100 women aged 25–69 after 4 weeks of daily use.",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "solid",
+        "button_radius": 30,
+        "heading_font_source": "theme_heading",
+        "heading_font": "playfair_display_n4",
+        "heading_weight": "default",
+        "number_font": "heading",
+        "heading_size_desktop": 64,
+        "heading_size_mobile": 38,
+        "heading_letter_spacing": -2,
+        "number_size_desktop": 76,
+        "number_size_mobile": 52,
+        "text_size_desktop": 18,
+        "text_size_mobile": 16,
+        "eyebrow_size": 13,
+        "eyebrow_uppercase": true,
+        "mobile_stat_layout": "inline",
+        "show_dividers": true,
+        "stat_padding": 28,
+        "stat_gap": 40,
+        "heading_spacing": 48,
+        "color_bg": "#FFFFFF",
+        "color_eyebrow": "#b3541e",
+        "color_heading": "#111111",
+        "color_number": "#b3541e",
+        "color_text": "#1c1c1c",
+        "color_muted": "#6b6b6b",
+        "color_divider": "#e7e2dc",
+        "color_button_bg": "#111111",
+        "color_button_text": "#ffffff",
+        "container_width": 1400,
+        "column_gap": 80,
+        "content_max_width": 780,
+        "vertical_align": "center",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48,
+        "reveal": true,
+        "count_up": true,
+        "count_duration": 1600
+      }
+    },
+    "rich_text_cn4bwT": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_Km9M34": {
+          "type": "heading",
+          "settings": {
+            "heading": "WHY US",
+            "heading_size": "h1",
+            "heading_tag": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Km9M34"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "horizontal_content": false,
+        "narrow": false,
+        "show_divider": false,
+        "use_custom_colors": false,
+        "colors_button_label": "#ffffff",
+        "colors_button_background": "#1a1b18",
+        "colors_text": "#212326",
+        "colors_background": "#ffffff",
+        "colors_highlight": "#bbff00",
+        "gradient_background": "",
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "custom_liquid_JfqeJQ": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<section class=\"lash-compare-wrap\" aria-label=\"Product comparison\">\n  <table class=\"lc-table\">\n    <colgroup>\n      <col class=\"lc-colgroup-feature\">\n      <col class=\"lc-colgroup-brand\">\n      <col class=\"lc-colgroup-other\">\n    </colgroup>\n\n    <thead>\n      <tr>\n        <th class=\"lc-col-feature\" scope=\"col\"><span class=\"lc-sr-only\">Feature</span></th>\n        <th class=\"lc-col-brand\" scope=\"col\">Beautik</th>\n        <th class=\"lc-col-other\" scope=\"col\">Salon Curling</th>\n      </tr>\n    </thead>\n\n    <tbody>\n      <tr>\n        <td class=\"lc-col-feature\">Ready in 20 seconds at home</td>\n        <td class=\"lc-col-brand\">\n          <span class=\"lc-badge lc-badge--yes\" role=\"img\" aria-label=\"Yes\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n              <polyline points=\"6.5 12.5 10.2 16.2 17.5 8.5\"/>\n            </svg>\n          </span>\n        </td>\n        <td class=\"lc-col-other\">\n          <span class=\"lc-badge lc-badge--no\" role=\"img\" aria-label=\"No\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" aria-hidden=\"true\">\n              <line x1=\"7.5\" y1=\"7.5\" x2=\"16.5\" y2=\"16.5\"/>\n              <line x1=\"16.5\" y1=\"7.5\" x2=\"7.5\" y2=\"16.5\"/>\n            </svg>\n          </span>\n        </td>\n      </tr>\n\n      <tr>\n        <td class=\"lc-col-feature\">No appointments or travel needed</td>\n        <td class=\"lc-col-brand\">\n          <span class=\"lc-badge lc-badge--yes\" role=\"img\" aria-label=\"Yes\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n              <polyline points=\"6.5 12.5 10.2 16.2 17.5 8.5\"/>\n            </svg>\n          </span>\n        </td>\n        <td class=\"lc-col-other\">\n          <span class=\"lc-badge lc-badge--no\" role=\"img\" aria-label=\"No\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" aria-hidden=\"true\">\n              <line x1=\"7.5\" y1=\"7.5\" x2=\"16.5\" y2=\"16.5\"/>\n              <line x1=\"16.5\" y1=\"7.5\" x2=\"7.5\" y2=\"16.5\"/>\n            </svg>\n          </span>\n        </td>\n      </tr>\n\n      <tr>\n        <td class=\"lc-col-feature\">One-time cost for daily use</td>\n        <td class=\"lc-col-brand\">\n          <span class=\"lc-badge lc-badge--yes\" role=\"img\" aria-label=\"Yes\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n              <polyline points=\"6.5 12.5 10.2 16.2 17.5 8.5\"/>\n            </svg>\n          </span>\n        </td>\n        <td class=\"lc-col-other\">\n          <span class=\"lc-badge lc-badge--no\" role=\"img\" aria-label=\"No\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" aria-hidden=\"true\">\n              <line x1=\"7.5\" y1=\"7.5\" x2=\"16.5\" y2=\"16.5\"/>\n              <line x1=\"16.5\" y1=\"7.5\" x2=\"7.5\" y2=\"16.5\"/>\n            </svg>\n          </span>\n        </td>\n      </tr>\n\n      <tr>\n        <td class=\"lc-col-feature\">Gentle heat, no harsh chemicals</td>\n        <td class=\"lc-col-brand\">\n          <span class=\"lc-badge lc-badge--yes\" role=\"img\" aria-label=\"Yes\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n              <polyline points=\"6.5 12.5 10.2 16.2 17.5 8.5\"/>\n            </svg>\n          </span>\n        </td>\n        <td class=\"lc-col-other\">\n          <span class=\"lc-badge lc-badge--no\" role=\"img\" aria-label=\"No\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" aria-hidden=\"true\">\n              <line x1=\"7.5\" y1=\"7.5\" x2=\"16.5\" y2=\"16.5\"/>\n              <line x1=\"16.5\" y1=\"7.5\" x2=\"7.5\" y2=\"16.5\"/>\n            </svg>\n          </span>\n        </td>\n      </tr>\n\n      <tr>\n        <td class=\"lc-col-feature\">2 adjustable heat settings</td>\n        <td class=\"lc-col-brand\">\n          <span class=\"lc-badge lc-badge--yes\" role=\"img\" aria-label=\"Yes\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n              <polyline points=\"6.5 12.5 10.2 16.2 17.5 8.5\"/>\n            </svg>\n          </span>\n        </td>\n        <td class=\"lc-col-other\">\n          <span class=\"lc-badge lc-badge--no\" role=\"img\" aria-label=\"No\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" aria-hidden=\"true\">\n              <line x1=\"7.5\" y1=\"7.5\" x2=\"16.5\" y2=\"16.5\"/>\n              <line x1=\"16.5\" y1=\"7.5\" x2=\"7.5\" y2=\"16.5\"/>\n            </svg>\n          </span>\n        </td>\n      </tr>\n\n      <tr>\n        <td class=\"lc-col-feature\">Anti-scalding protective comb</td>\n        <td class=\"lc-col-brand\">\n          <span class=\"lc-badge lc-badge--yes\" role=\"img\" aria-label=\"Yes\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n              <polyline points=\"6.5 12.5 10.2 16.2 17.5 8.5\"/>\n            </svg>\n          </span>\n        </td>\n        <td class=\"lc-col-other\">\n          <span class=\"lc-badge lc-badge--no\" role=\"img\" aria-label=\"No\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" aria-hidden=\"true\">\n              <line x1=\"7.5\" y1=\"7.5\" x2=\"16.5\" y2=\"16.5\"/>\n              <line x1=\"16.5\" y1=\"7.5\" x2=\"7.5\" y2=\"16.5\"/>\n            </svg>\n          </span>\n        </td>\n      </tr>\n\n      <tr>\n        <td class=\"lc-col-feature\">2-in-1 lash &amp; brow trimmer</td>\n        <td class=\"lc-col-brand\">\n          <span class=\"lc-badge lc-badge--yes\" role=\"img\" aria-label=\"Yes\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n              <polyline points=\"6.5 12.5 10.2 16.2 17.5 8.5\"/>\n            </svg>\n          </span>\n        </td>\n        <td class=\"lc-col-other\">\n          <span class=\"lc-badge lc-badge--no\" role=\"img\" aria-label=\"No\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" aria-hidden=\"true\">\n              <line x1=\"7.5\" y1=\"7.5\" x2=\"16.5\" y2=\"16.5\"/>\n              <line x1=\"16.5\" y1=\"7.5\" x2=\"7.5\" y2=\"16.5\"/>\n            </svg>\n          </span>\n        </td>\n      </tr>\n\n      <tr>\n        <td class=\"lc-col-feature\">Compact for travel &amp; touch-ups</td>\n        <td class=\"lc-col-brand\">\n          <span class=\"lc-badge lc-badge--yes\" role=\"img\" aria-label=\"Yes\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n              <polyline points=\"6.5 12.5 10.2 16.2 17.5 8.5\"/>\n            </svg>\n          </span>\n        </td>\n        <td class=\"lc-col-other\">\n          <span class=\"lc-badge lc-badge--no\" role=\"img\" aria-label=\"No\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" aria-hidden=\"true\">\n              <line x1=\"7.5\" y1=\"7.5\" x2=\"16.5\" y2=\"16.5\"/>\n              <line x1=\"16.5\" y1=\"7.5\" x2=\"7.5\" y2=\"16.5\"/>\n            </svg>\n          </span>\n        </td>\n      </tr>\n    </tbody>\n  </table>\n</section>\n\n<style>\n  .lash-compare-wrap {\n    --lc-accent: #CEB474;\n    --lc-accent-tint: #FBF3F2;\n    --lc-no-bg: #DCDAD8;\n    --lc-text: #1A1A1A;\n    --lc-header-line: #2B2B2B;\n    --lc-row-line: #ECE8E7;\n    --lc-bg: #FFFFFF;\n    --lc-max-width: 960px;\n\n    box-sizing: border-box;\n    container-type: inline-size;\n    width: 100%;\n    max-width: var(--lc-max-width);\n    margin: 0 auto;\n    padding: 20px 12px;\n    background-color: var(--lc-bg);\n  }\n\n  .lash-compare-wrap *,\n  .lash-compare-wrap *::before,\n  .lash-compare-wrap *::after {\n    box-sizing: border-box;\n  }\n\n  .lash-compare-wrap .lc-sr-only {\n    position: absolute;\n    width: 1px;\n    height: 1px;\n    padding: 0;\n    margin: -1px;\n    overflow: hidden;\n    clip: rect(0, 0, 0, 0);\n    white-space: nowrap;\n    border: 0;\n  }\n\n  .lash-compare-wrap .lc-table {\n    width: 100%;\n    border-collapse: separate;\n    border-spacing: 0;\n    table-layout: fixed;\n    margin: 0;\n    padding: 0;\n    border: 0;\n    box-shadow: none;\n    background: transparent;\n    font-family: inherit;\n  }\n\n  .lash-compare-wrap .lc-colgroup-feature {\n    width: 46%;\n  }\n\n  .lash-compare-wrap .lc-colgroup-brand,\n  .lash-compare-wrap .lc-colgroup-other {\n    width: 27%;\n  }\n\n  .lash-compare-wrap .lc-table th,\n  .lash-compare-wrap .lc-table td {\n    border: 0;\n    box-shadow: none;\n    background-image: none;\n    vertical-align: middle;\n  }\n\n  /* Header row */\n  .lash-compare-wrap .lc-table thead th {\n    padding: 19px 12px;\n    font-size: 13.5px;\n    font-weight: 700;\n    line-height: 1.25;\n    letter-spacing: 0.08em;\n    text-transform: uppercase;\n    text-align: center;\n    border-bottom: 1.5px solid var(--lc-header-line);\n  }\n\n  .lash-compare-wrap .lc-table thead th.lc-col-feature {\n    padding: 0;\n    background-color: transparent;\n  }\n\n  .lash-compare-wrap .lc-table thead th.lc-col-brand {\n    background-color: var(--lc-accent);\n    color: #FFFFFF;\n    border-radius: 10px 10px 0 0;\n  }\n\n  .lash-compare-wrap .lc-table thead th.lc-col-other {\n    background-color: transparent;\n    color: var(--lc-text);\n  }\n\n  /* Body rows */\n  .lash-compare-wrap .lc-table tbody tr {\n    background: transparent;\n  }\n\n  .lash-compare-wrap .lc-table tbody td {\n    padding: 19px 14px;\n    border-bottom: 1px solid var(--lc-row-line);\n    text-align: center;\n  }\n\n  .lash-compare-wrap .lc-table tbody td.lc-col-feature {\n    padding-left: 16px;\n    padding-right: 16px;\n    text-align: left;\n    font-size: 15px;\n    font-weight: 600;\n    line-height: 1.35;\n    color: var(--lc-text);\n    background-color: transparent;\n    overflow-wrap: break-word;\n  }\n\n  .lash-compare-wrap .lc-table tbody td.lc-col-brand {\n    background-color: var(--lc-accent-tint);\n  }\n\n  .lash-compare-wrap .lc-table tbody td.lc-col-other {\n    background-color: transparent;\n  }\n\n  .lash-compare-wrap .lc-table tbody tr:last-child td {\n    border-bottom: 0;\n  }\n\n  .lash-compare-wrap .lc-table tbody tr:last-child td.lc-col-brand {\n    border-radius: 0 0 10px 10px;\n  }\n\n  /* Circular Check / X badges */\n  .lash-compare-wrap .lc-badge {\n    width: 26px;\n    height: 26px;\n    border-radius: 50%;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    color: #FFFFFF;\n    margin: 0 auto;\n    line-height: 1;\n  }\n\n  .lash-compare-wrap .lc-badge--yes {\n    background-color: var(--lc-accent);\n  }\n\n  .lash-compare-wrap .lc-badge--no {\n    background-color: var(--lc-no-bg);\n  }\n\n  .lash-compare-wrap .lc-badge svg {\n    width: 14px;\n    height: 14px;\n    display: block;\n  }\n\n  /* Narrow columns & mobile */\n  @container (max-width: 600px) {\n    .lash-compare-wrap .lc-colgroup-feature {\n      width: 50%;\n    }\n\n    .lash-compare-wrap .lc-colgroup-brand,\n    .lash-compare-wrap .lc-colgroup-other {\n      width: 25%;\n    }\n\n    .lash-compare-wrap .lc-table thead th {\n      padding: 14px 6px;\n      font-size: 11px;\n      letter-spacing: 0.05em;\n    }\n\n    .lash-compare-wrap .lc-table tbody td {\n      padding: 14px 8px;\n    }\n\n    .lash-compare-wrap .lc-table tbody td.lc-col-feature {\n      padding-left: 8px;\n      padding-right: 10px;\n      font-size: 13.5px;\n    }\n\n    .lash-compare-wrap .lc-badge {\n      width: 22px;\n      height: 22px;\n    }\n\n    .lash-compare-wrap .lc-badge svg {\n      width: 12px;\n      height: 12px;\n    }\n  }\n\n  @media (max-width: 640px) {\n    .lash-compare-wrap {\n      padding: 14px 8px;\n    }\n\n    .lash-compare-wrap .lc-colgroup-feature {\n      width: 50%;\n    }\n\n    .lash-compare-wrap .lc-colgroup-brand,\n    .lash-compare-wrap .lc-colgroup-other {\n      width: 25%;\n    }\n\n    .lash-compare-wrap .lc-table thead th {\n      padding: 14px 6px;\n      font-size: 11px;\n      letter-spacing: 0.05em;\n    }\n\n    .lash-compare-wrap .lc-table tbody td {\n      padding: 14px 8px;\n    }\n\n    .lash-compare-wrap .lc-table tbody td.lc-col-feature {\n      padding-left: 8px;\n      padding-right: 10px;\n      font-size: 13.5px;\n    }\n\n    .lash-compare-wrap .lc-badge {\n      width: 22px;\n      height: 22px;\n    }\n\n    .lash-compare-wrap .lc-badge svg {\n      width: 12px;\n      height: 12px;\n    }\n  }\n</style>",
+        "full_width": false,
+        "show_divider": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "product-recommendations": {
       "type": "product-recommendations",
       "disabled": true,
@@ -289,57 +443,6 @@
         "gradient_background": "",
         "padding_top": 16,
         "padding_bottom": 16
-      }
-    },
-    "image_with_text_h9WHFX": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_6trkAV": {
-          "type": "heading",
-          "settings": {
-            "heading": "Effortless Beauty in Seconds",
-            "heading_size": "h1",
-            "heading_tag": "h2"
-          }
-        },
-        "text_YhrCBd": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Achieve lifted lashes & neat brows in seconds.</p><p>Professional results at home, anytime!</p><p></p>",
-            "text_size": "typeset2",
-            "secondary_color": false
-          }
-        }
-      },
-      "block_order": [
-        "heading_6trkAV",
-        "text_YhrCBd"
-      ],
-      "name": "t:sections.image-with-text.presets.name",
-      "settings": {
-        "image": "shopify://shop_images/beau7.jpg",
-        "image_position": "center center",
-        "layout": "image_first",
-        "text_box_position": "middle",
-        "text_alignment": "left",
-        "image_ratio": "650px",
-        "enlarge_content": false,
-        "full_width": false,
-        "show_divider": false,
-        "image_behavior": "none",
-        "mobile_layout": "image_first",
-        "mobile_text_alignment": "left",
-        "mobile_image_ratio": "auto",
-        "enable_video_looping": false,
-        "video_url": "",
-        "use_custom_colors": false,
-        "colors_button_label": "#ffffff",
-        "colors_button_background": "#1a1b18",
-        "colors_text": "#212326",
-        "colors_background": "#ffffff",
-        "gradient_background": "",
-        "padding_top": 36,
-        "padding_bottom": 36
       }
     },
     "scrolling_promotion_MaPTiF": {
@@ -603,10 +706,13 @@
   "order": [
     "empty-space",
     "main",
+    "custom_liquid_KCFB3N",
     "scrolling_comp_tNAHFH",
+    "video_stats_B3ndWU",
+    "rich_text_cn4bwT",
+    "custom_liquid_JfqeJQ",
     "product-recommendations",
     "scrolling_promotion_z47dKa",
-    "image_with_text_h9WHFX",
     "scrolling_promotion_MaPTiF",
     "image_with_text_QgbMDM",
     "blocks_8dT8XJ",
