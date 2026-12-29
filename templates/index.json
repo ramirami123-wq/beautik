@@ -313,17 +313,33 @@
         "padding": 0
       }
     },
+    "empty_space_Ykh9TH": {
+      "type": "empty-space",
+      "name": "t:sections.empty-space.presets.name",
+      "settings": {
+        "desktop_height": 40,
+        "mobile_height": 64
+      }
+    },
     "scroll_reveal_photo_kWrbr8": {
       "type": "scroll-reveal-photo",
       "name": "Scroll reveal photo",
       "settings": {
         "image": "shopify://shop_images/bylashbabe.jpg",
-        "height_mobile": 45,
+        "height_mobile": 70,
         "height_desktop": 70,
         "focus": "center",
         "link": "",
         "alt": "",
         "bg": "#f4f1ee"
+      }
+    },
+    "empty_space_XaN6N8": {
+      "type": "empty-space",
+      "name": "t:sections.empty-space.presets.name",
+      "settings": {
+        "desktop_height": 40,
+        "mobile_height": 92
       }
     },
     "collage_NdpVrn": {
@@ -343,7 +359,7 @@
         "product_Lwdqdm": {
           "type": "product",
           "settings": {
-            "product": "",
+            "product": "two-in-one-eyelash-curling-eyebrow-shaping",
             "second_image": false,
             "enable_quick_view": true
           }
@@ -351,7 +367,7 @@
         "collection_UhCB4h": {
           "type": "collection",
           "settings": {
-            "collection": ""
+            "collection": "all-products"
           }
         }
       },
@@ -366,7 +382,7 @@
         "mobile_layout": "collage",
         "apply_overlay": true,
         "show_divider": false,
-        "heading": "Multimedia collage",
+        "heading": "",
         "heading_size": "h1",
         "heading_alignment": "left",
         "heading_tag": "h2",
@@ -432,7 +448,9 @@
     "wavy_marquee_HiRyQj",
     "video_carousel_a8KbjJ",
     "wavy_marquee_jEARpc",
+    "empty_space_Ykh9TH",
     "scroll_reveal_photo_kWrbr8",
+    "empty_space_XaN6N8",
     "collage_NdpVrn",
     "faq_accordion_JTjPpg"
   ]
