@@ -479,81 +479,38 @@
       "name": "Benefits table",
       "settings": {}
     },
-    "faq_ckLi7t": {
-      "type": "faq",
-      "blocks": {
-        "question_n7zkTH": {
-          "type": "question",
-          "settings": {
-            "title": "How does it work?",
-            "text": "<p>Gentle heat molds lashes upward. No clamping, no damage.</p>"
-          }
-        },
-        "question_gcXFMX": {
-          "type": "question",
-          "settings": {
-            "title": "Is it safe to use?",
-            "text": "<p>Yes. Anti-scald silicone tip + auto shut-off after 5 min.</p>"
-          }
-        },
-        "question_YXMc6N": {
-          "type": "question",
-          "settings": {
-            "title": "Can I use it every day?",
-            "text": "<p>Yes. Use low heat for daily use. Most use 4-5x per week</p>"
-          }
-        },
-        "question_cPqK94": {
-          "type": "question",
-          "settings": {
-            "title": "All lash types?",
-            "text": "<p>Yes. 2 heat levels: Low for fine lashes, High for thick lashes.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "question_n7zkTH",
-        "question_gcXFMX",
-        "question_YXMc6N",
-        "question_cPqK94"
-      ],
-      "name": "t:sections.faq.presets.name",
-      "settings": {
-        "narrow": false,
-        "secondary_background": false,
-        "show_divider": false,
-        "heading": "FAQs",
-        "heading_size": "h1",
-        "heading_alignment": "left",
-        "heading_tag": "h2",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
     "faq_accordion_UWYkan": {
       "type": "faq-accordion",
       "blocks": {
         "question_Ej6rm6": {
           "type": "question",
           "settings": {
-            "question": "How do I use the mask?",
-            "answer": "<p>Apply to damp skin, leave for 15 minutes, then peel off. Use twice a week.</p>",
+            "question": "How does it work?",
+            "answer": "<p>Gentle heat molds lashes upward. No clamping, no damage.</p>",
             "block_bg_color": ""
           }
         },
         "question_aTwwy3": {
           "type": "question",
           "settings": {
-            "question": "What does it do?",
-            "answer": "<p>Lifts oil and debris from congested pores with 2% BHA, then calms the skin with aloe vera.</p>",
+            "question": "Gentle heat molds lashes upward. No clamping, no damage.",
+            "answer": "<p>Yes. Anti-scald silicone tip + auto shut-off after 5 min.</p>",
+            "block_bg_color": ""
+          }
+        },
+        "question_6gATUN": {
+          "type": "question",
+          "settings": {
+            "question": "All lash types?",
+            "answer": "<p>Yes. 2 heat levels: Low for fine lashes, High for thick lashes.</p>",
             "block_bg_color": ""
           }
         },
         "question_hikGn9": {
           "type": "question",
           "settings": {
-            "question": "Is it suitable for all skin types?",
-            "answer": "<p>Yes, it's fragrance-free and safe for most skin types. If you have very sensitive skin, patch test first.</p>",
+            "question": "Yes. Anti-scald silicone tip + auto shut-off after 5 min.",
+            "answer": "<p>Yes. Use low heat for daily use. Most use 4-5x per week</p>",
             "block_bg_color": ""
           }
         }
@@ -561,12 +518,13 @@
       "block_order": [
         "question_Ej6rm6",
         "question_aTwwy3",
+        "question_6gATUN",
         "question_hikGn9"
       ],
       "name": "FAQ accordion",
       "settings": {
         "heading": "FAQs",
-        "show_badge": true,
+        "show_badge": false,
         "badge_text": "<p>Please read our <a href=\"/pages/faq\">FAQs</a> page to find out more.</p>",
         "page_bg_color": "#FFFFFF",
         "card_color": "#141414",
@@ -652,7 +610,6 @@
     "scrolling_promotion_MaPTiF",
     "image_with_text_QgbMDM",
     "blocks_8dT8XJ",
-    "faq_ckLi7t",
     "faq_accordion_UWYkan",
     "1775152125fc7bdaef",
     "guarantees_Yj7NaV",
