@@ -163,22 +163,22 @@
     "wavy_marquee_HiRyQj": {
       "type": "wavy-marquee",
       "blocks": {
+        "phrase_WPDTfg": {
+          "type": "phrase",
+          "settings": {
+            "text": "Pure Precision"
+          }
+        },
         "phrase_BJcjHF": {
           "type": "phrase",
           "settings": {
-            "text": "Good hair"
-          }
-        },
-        "phrase_QDA6Da": {
-          "type": "phrase",
-          "settings": {
-            "text": "Great confidence"
+            "text": "Spotless Glam"
           }
         }
       },
       "block_order": [
-        "phrase_BJcjHF",
-        "phrase_QDA6Da"
+        "phrase_WPDTfg",
+        "phrase_BJcjHF"
       ],
       "name": "Wavy Marquee",
       "settings": {
@@ -196,7 +196,7 @@
         "bg_color": "#FFFFFF",
         "band_color": "#000000",
         "text_color": "#CEB474",
-        "padding": 28
+        "padding": 0
       }
     },
     "video_carousel_a8KbjJ": {
@@ -288,6 +288,45 @@
         "product_text": "#222222",
         "button_background": "#222222",
         "button_text": "#ffffff"
+      }
+    },
+    "wavy_marquee_jEARpc": {
+      "type": "wavy-marquee",
+      "blocks": {
+        "phrase_GpwKzN": {
+          "type": "phrase",
+          "settings": {
+            "text": "Pure Precision"
+          }
+        },
+        "phrase_U6yenm": {
+          "type": "phrase",
+          "settings": {
+            "text": "Spotless Glam"
+          }
+        }
+      },
+      "block_order": [
+        "phrase_GpwKzN",
+        "phrase_U6yenm"
+      ],
+      "name": "Wavy Marquee",
+      "settings": {
+        "separator": "-",
+        "font_size": 18,
+        "spacing": 3,
+        "uppercase": true,
+        "theme_font": false,
+        "height": 28,
+        "wavelength": 520,
+        "thickness": 42,
+        "speed": 90,
+        "direction": "-1",
+        "pause_hover": false,
+        "bg_color": "#FFFFFF",
+        "band_color": "#000000",
+        "text_color": "#CEB474",
+        "padding": 0
       }
     },
     "scroll_reveal_photo_kWrbr8": {
@@ -402,6 +441,7 @@
     "collection_grid_Bjtjbn",
     "wavy_marquee_HiRyQj",
     "video_carousel_a8KbjJ",
+    "wavy_marquee_jEARpc",
     "scroll_reveal_photo_kWrbr8",
     "faq_VkHiGm",
     "faq_accordion_JTjPpg"
