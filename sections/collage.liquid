@@ -231,7 +231,7 @@
             <div class="collage-card collage-video">
               {%- liquid
                 assign video_id = block.settings.video.id | default: block.settings.video_url.id
-                assign video_alt = block.settings.video.alt | default: default: section.settings.description
+                assign video_alt = block.settings.video.alt | default: section.settings.description
                 assign alt = 'sections.video.load_video' | t: description: video_alt | escape
                 assign poster = block.settings.video.preview_image | default: block.settings.cover_image
               
@@ -242,6 +242,36 @@
                   endif
                 endif
               -%}
+              {%- if block.settings.autoplay and block.settings.video != blank or block.settings.autoplay and block.settings.video_url != blank -%}
+                {%- comment -%} AUTOPLAY START {%- endcomment -%}
+                <div class="collage-content card-wrapper collage-autoplay" style="--video-ratio: {{ block.settings.video.aspect_ratio | default: 1.7778 }};">
+                  {%- if block.settings.video != blank -%}
+                    <video autoplay muted playsinline preload="metadata"{% if block.settings.enable_video_looping %} loop{% endif %}{% if poster != blank %} poster="{{ poster | image_url: width: 1500 }}"{% endif %} aria-label="{{ block.settings.heading | default: video_alt | escape }}">
+                      {%- for source in block.settings.video.sources -%}
+                        {%- if source.format == 'mp4' -%}<source src="{{ source.url }}" type="{{ source.mime_type }}">{%- endif -%}
+                      {%- endfor -%}
+                    </video>
+                    <button type="button" class="collage-autoplay__sound" aria-label="Turn sound on" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="is-off" d="M22 9l-6 6M16 9l6 6"/><path class="is-on" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>
+                    </button>
+                  {%- else -%}
+                    {%- assign yt_id = block.settings.video_url.id -%}
+                    <iframe
+                      {%- if block.settings.video_url.type == 'youtube' %}
+                        src="https://www.youtube.com/embed/{{ yt_id }}?autoplay=1&mute=1&playsinline=1&rel=0{% if block.settings.enable_video_looping %}&loop=1&playlist={{ yt_id }}{% endif %}"
+                      {%- else %}
+                        src="https://player.vimeo.com/video/{{ yt_id }}?autoplay=1&muted=1&playsinline=1{% if block.settings.enable_video_looping %}&loop=1{% endif %}"
+                      {%- endif %}
+                      title="{{ block.settings.heading | default: 'Video' | escape }}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                  {%- endif -%}
+                  {%- if block.settings.heading != blank -%}
+                    <div class="collage-content__info collage-autoplay__title">
+                      <h3 class="card-information__text {{ heading_class }}">{{ block.settings.heading | escape }}</h3>
+                    </div>
+                  {%- endif -%}
+                </div>
+                {%- comment -%} AUTOPLAY END {%- endcomment -%}
+              {%- else -%}
               <noscript>
                 <div class="collapse-video-section__media"
                   {% if poster != null %}
@@ -348,6 +378,7 @@
                   {%- endif -%}
                 </template>
               </deferred-media>
+              {%- endif -%}
             </div>
           {%- endcase -%}
         </div>
@@ -355,6 +386,50 @@
     </div>
   </div>
 </div>
+
+<style>
+  #shopify-section-{{ section.id }} .collage-autoplay { position: relative; display: block; width: 100%; height: 100%; aspect-ratio: var(--video-ratio); overflow: hidden; background: #000; }
+  #shopify-section-{{ section.id }} .collage-autoplay video,
+  #shopify-section-{{ section.id }} .collage-autoplay iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+  #shopify-section-{{ section.id }} .collage-autoplay__title { position: absolute; left: 0; bottom: 0; pointer-events: none; z-index: 1; }
+  #shopify-section-{{ section.id }} .collage-autoplay iframe ~ .collage-autoplay__title { display: none; }
+  #shopify-section-{{ section.id }} .collage-autoplay__sound { position: absolute; top: 12px; right: 12px; z-index: 2; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: #222; cursor: pointer; }
+  #shopify-section-{{ section.id }} .collage-autoplay__sound svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #shopify-section-{{ section.id }} .collage-autoplay__sound .is-on,
+  #shopify-section-{{ section.id }} .collage-autoplay__sound[aria-pressed="true"] .is-off { display: none; }
+  #shopify-section-{{ section.id }} .collage-autoplay__sound[aria-pressed="true"] .is-on { display: inline; }
+</style>
+
+<script>
+  (function () {
+    var section = document.getElementById('shopify-section-{{ section.id }}');
+    if (!section) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    section.querySelectorAll('.collage-autoplay video').forEach(function (video) {
+      var button = video.parentNode.querySelector('.collage-autoplay__sound');
+      video.muted = true;
+      if (button) button.addEventListener('click', function () {
+        video.muted = !video.muted;
+        button.setAttribute('aria-pressed', String(!video.muted));
+        button.setAttribute('aria-label', video.muted ? 'Turn sound on' : 'Turn sound off');
+        if (video.paused) video.play();
+      });
+      if (reduced) {
+        video.removeAttribute('autoplay');
+        video.pause();
+        video.controls = true;
+        if (button) button.hidden = true;
+        return;
+      }
+      function play() { var p = video.play(); if (p) p.catch(function () { video.controls = true; }); }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) { if (!video.ended) play(); } else video.pause();
+        }, { threshold: 0.25 }).observe(video);
+      } else play();
+    });
+  })();
+</script>
 
 {% schema %}
 {
@@ -595,9 +670,15 @@
         },
         {
           "type": "checkbox",
+          "id": "autoplay",
+          "label": "Autoplay video (muted)",
+          "default": true
+        },
+        {
+          "type": "checkbox",
           "id": "enable_video_looping",
           "label": "t:sections.collage.blocks.video.settings.enable_video_looping.label",
-          "default": false
+          "default": true
         },
         {
           "type": "header",
