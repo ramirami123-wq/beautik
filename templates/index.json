@@ -140,7 +140,7 @@
       "type": "collection-grid",
       "name": "Collection Grid",
       "settings": {
-        "collection": "",
+        "collection": "all-products",
         "heading": "",
         "limit": 8,
         "columns": 4,
@@ -151,12 +151,12 @@
         "blend": true,
         "font": "playfair_display_n4",
         "title_size": 22,
-        "radius": 0,
+        "radius": 14,
         "padding": 48,
         "bg": "#FFFFFF",
         "text": "#000000",
-        "button_bg": "#ffd4ec",
-        "button_text": "#000000",
+        "button_bg": "#000000",
+        "button_text": "#CEB474",
         "star": "#ffbde0"
       }
     },
