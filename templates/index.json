@@ -153,10 +153,10 @@
         "title_size": 22,
         "radius": 14,
         "padding": 48,
-        "bg": "#FFFFFF",
+        "bg": "#ffffff",
         "text": "#000000",
         "button_bg": "#000000",
-        "button_text": "#CEB474",
+        "button_text": "#ceb474",
         "star": "#ffbde0"
       }
     },
@@ -193,9 +193,9 @@
         "speed": 90,
         "direction": "-1",
         "pause_hover": false,
-        "bg_color": "#FFFFFF",
+        "bg_color": "#ffffff",
         "band_color": "#000000",
-        "text_color": "#CEB474",
+        "text_color": "#ceb474",
         "padding": 0
       }
     },
@@ -323,9 +323,9 @@
         "speed": 90,
         "direction": "-1",
         "pause_hover": false,
-        "bg_color": "#FFFFFF",
+        "bg_color": "#ffffff",
         "band_color": "#000000",
-        "text_color": "#CEB474",
+        "text_color": "#ceb474",
         "padding": 0
       }
     },
@@ -390,24 +390,24 @@
         "question_XAy3hf": {
           "type": "question",
           "settings": {
-            "question": "How do I use the mask?",
-            "answer": "<p>Apply to damp skin, leave for 15 minutes, then peel off. Use twice a week.</p>",
+            "question": "How long does shipping take?",
+            "answer": "<p>Shipping typically takes 5–7 business days depending on your location. You will receive a tracking number once your order has been shipped.</p><p>Please note that pre-order items require additional processing time, and shipping may take approximately 20–25 business days.</p>",
             "block_bg_color": ""
           }
         },
         "question_n6pUti": {
           "type": "question",
           "settings": {
-            "question": "What does it do?",
-            "answer": "<p>Lifts oil and debris from congested pores with 2% BHA, then calms the skin with aloe vera.</p>",
+            "question": "Is the product safe to use?",
+            "answer": "<p>Yes, our products are designed with safety in mind. Please follow the instructions provided to ensure the best and safest results.</p>",
             "block_bg_color": ""
           }
         },
         "question_qByWMm": {
           "type": "question",
           "settings": {
-            "question": "Is it suitable for all skin types?",
-            "answer": "<p>Yes, it's fragrance-free and safe for most skin types. If you have very sensitive skin, patch test first.</p>",
+            "question": "How can I contact customer support?",
+            "answer": "<p><br/>How can I contact customer support?<br/><br/></p>",
             "block_bg_color": ""
           }
         }
@@ -420,7 +420,7 @@
       "name": "FAQ accordion",
       "settings": {
         "heading": "FAQs",
-        "show_badge": true,
+        "show_badge": false,
         "badge_text": "<p>Please read our <a href=\"/pages/faq\">FAQs</a> page to find out more.</p>",
         "page_bg_color": "#ffffff",
         "card_color": "#141414",
