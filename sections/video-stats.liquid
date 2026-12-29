@@ -1,0 +1,1062 @@
+{%- liquid
+  assign s = section.settings
+
+  assign show_video = false
+  if s.media_type == 'video' and s.video != blank
+    assign show_video = true
+  endif
+
+  assign ar_d = 0.8
+  assign ar_m = 0.8
+  if show_video
+    assign ar_d = s.video.aspect_ratio
+    assign ar_m = s.video.aspect_ratio
+    if s.video_mobile != blank
+      assign ar_m = s.video_mobile.aspect_ratio
+    endif
+  elsif s.image != blank
+    assign ar_d = s.image.aspect_ratio
+    assign ar_m = s.image.aspect_ratio
+  endif
+  if s.media_ratio_desktop != 'adapt'
+    assign ar_d = s.media_ratio_desktop
+  endif
+  if s.media_ratio_mobile != 'adapt'
+    assign ar_m = s.media_ratio_mobile
+  endif
+
+  comment
+    Theme fonts: use the theme's own font settings when they exist (Dawn and most OS 2.0 themes),
+    otherwise fall back to the common CSS variables, otherwise inherit the page font.
+  endcomment
+  assign theme_heading_family = 'var(--font-heading-family, var(--heading-font-family, var(--font-heading)))'
+  assign theme_heading_weight = 'var(--font-heading-weight, 400)'
+  if settings.type_header_font.family != blank
+    assign theme_heading_family = '"' | append: settings.type_header_font.family | append: '", ' | append: settings.type_header_font.fallback_families
+    assign theme_heading_weight = settings.type_header_font.weight
+  endif
+
+  assign theme_body_family = 'var(--font-body-family, var(--body-font-family, var(--font-body)))'
+  assign theme_body_weight = 'var(--font-body-weight, 400)'
+  if settings.type_body_font.family != blank
+    assign theme_body_family = '"' | append: settings.type_body_font.family | append: '", ' | append: settings.type_body_font.fallback_families
+    assign theme_body_weight = settings.type_body_font.weight
+  endif
+
+  case s.heading_font_source
+    when 'custom'
+      assign heading_family = '"' | append: s.heading_font.family | append: '", ' | append: s.heading_font.fallback_families
+      assign heading_weight = s.heading_font.weight
+    when 'theme_body'
+      assign heading_family = theme_body_family
+      assign heading_weight = theme_body_weight
+    else
+      assign heading_family = theme_heading_family
+      assign heading_weight = theme_heading_weight
+  endcase
+  if s.heading_weight != 'default'
+    assign heading_weight = s.heading_weight
+  endif
+
+  if s.number_font == 'body'
+    assign number_family = theme_body_family
+    assign number_weight = theme_body_weight
+  else
+    assign number_family = heading_family
+    assign number_weight = heading_weight
+  endif
+
+  assign hm = s.heading_size_mobile
+  assign hd = s.heading_size_desktop
+  assign nm = s.number_size_mobile
+  assign nd = s.number_size_desktop
+  assign tm = s.text_size_mobile
+  assign td = s.text_size_desktop
+-%}
+
+<style>
+  {%- if s.heading_font_source == 'custom' -%}
+    {{ s.heading_font | font_face: font_display: 'swap' }}
+  {%- endif -%}
+
+  #prs-{{ section.id }} {
+    --prs-bg: {{ s.color_bg }};
+    --prs-eyebrow: {{ s.color_eyebrow }};
+    --prs-heading: {{ s.color_heading }};
+    --prs-number: {{ s.color_number }};
+    --prs-text: {{ s.color_text }};
+    --prs-muted: {{ s.color_muted }};
+    --prs-divider: {{ s.color_divider }};
+    --prs-btn-bg: {{ s.color_button_bg }};
+    --prs-btn-text: {{ s.color_button_text }};
+    --prs-btn-radius: {{ s.button_radius }}px;
+
+    --prs-heading-font: {{ heading_family }};
+    --prs-heading-weight: {{ heading_weight }};
+    --prs-number-font: {{ number_family }};
+    --prs-number-weight: {{ number_weight }};
+    --prs-h-ls: {{ s.heading_letter_spacing | times: 0.01 }}em;
+    --prs-eyebrow-size: {{ s.eyebrow_size }}px;
+
+    --prs-media-w: {{ s.media_width }}%;
+    --prs-ratio-d: {{ ar_d }};
+    --prs-ratio-m: {{ ar_m }};
+    --prs-radius: {{ s.media_radius }}px;
+    --prs-container: {{ s.container_width }}px;
+    --prs-gap: {{ s.column_gap }}px;
+    --prs-content-max: {{ s.content_max_width }}px;
+    --prs-valign: {{ s.vertical_align }};
+    --prs-h-gap: {{ s.heading_spacing }}px;
+    --prs-row-pad: {{ s.stat_padding }}px;
+    --prs-stat-gap: {{ s.stat_gap }}px;
+
+    --prs-h-size: {{ hm }}px;
+    --prs-n-size: {{ nm }}px;
+    --prs-t-size: {{ tm }}px;
+    --prs-pt: {{ s.padding_top_mobile }}px;
+    --prs-pb: {{ s.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #prs-{{ section.id }} {
+      --prs-h-size: clamp(min({{ hm }}px, {{ hd }}px), calc({{ hm }}px + ({{ hd }} - {{ hm }}) * ((100vw - 750px) / 650)), max({{ hm }}px, {{ hd }}px));
+      --prs-n-size: clamp(min({{ nm }}px, {{ nd }}px), calc({{ nm }}px + ({{ nd }} - {{ nm }}) * ((100vw - 750px) / 650)), max({{ nm }}px, {{ nd }}px));
+      --prs-t-size: clamp(min({{ tm }}px, {{ td }}px), calc({{ tm }}px + ({{ td }} - {{ tm }}) * ((100vw - 750px) / 650)), max({{ tm }}px, {{ td }}px));
+      --prs-pt: {{ s.padding_top }}px;
+      --prs-pb: {{ s.padding_bottom }}px;
+    }
+  }
+
+  .prs {
+    display: block;
+    background: var(--prs-bg);
+    color: var(--prs-text);
+    padding-top: var(--prs-pt);
+    padding-bottom: var(--prs-pb);
+  }
+  .prs *, .prs *::before, .prs *::after { box-sizing: border-box; }
+  .prs__inner {
+    max-width: var(--prs-container);
+    margin: 0 auto;
+    padding-left: clamp(20px, 4vw, 50px);
+    padding-right: clamp(20px, 4vw, 50px);
+  }
+  .prs__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+
+  /* Media */
+  .prs .prs__media {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--prs-radius);
+    aspect-ratio: var(--prs-ratio-m);
+    background: #f2efeb;
+    isolation: isolate;
+    width: 100%;
+  }
+  .prs__video { position: absolute; inset: 0; }
+  .prs__video--desktop { display: none; }
+  .prs .prs__media img,
+  .prs .prs__media video,
+  .prs .prs__media .prs__placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    display: block;
+    border-radius: 0;
+  }
+  .prs__placeholder { fill: rgba(0, 0, 0, 0.28); }
+
+  /* Text */
+  .prs__content { width: 100%; max-width: var(--prs-content-max); min-width: 0; }
+  .prs .prs__eyebrow {
+    margin: 0 0 14px;
+    font-size: var(--prs-eyebrow-size);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--prs-eyebrow);
+  }
+  .prs--eyebrow-normal .prs__eyebrow { text-transform: none; letter-spacing: 0.04em; }
+  .prs .prs__heading {
+    margin: 0 0 calc(var(--prs-h-gap) * 0.7);
+    font-family: var(--prs-heading-font);
+    font-weight: var(--prs-heading-weight);
+    font-size: var(--prs-h-size);
+    line-height: 1.05;
+    letter-spacing: var(--prs-h-ls);
+    text-transform: none;
+    color: var(--prs-heading);
+    overflow-wrap: break-word;
+  }
+
+  /* Stats: one shared grid so every number column lines up */
+  .prs__stats {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+  .prs .prs__num {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: var(--prs-row-pad) min(var(--prs-stat-gap), 20px) var(--prs-row-pad) 0;
+    font-family: var(--prs-number-font);
+    font-weight: var(--prs-number-weight);
+    font-size: var(--prs-n-size);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--prs-number);
+    white-space: nowrap;
+    font-variant-numeric: lining-nums;
+  }
+  .prs__value { display: inline-block; text-align: right; }
+  .prs .prs__stat-text {
+    display: flex;
+    align-items: center;
+    padding: var(--prs-row-pad) 0;
+    min-width: 0;
+  }
+  .prs .prs__stat-text p {
+    margin: 0;
+    font-size: var(--prs-t-size);
+    line-height: 1.5;
+    color: var(--prs-text);
+  }
+  .prs--lines .prs__num,
+  .prs--lines .prs__stat-text { border-top: 1px solid var(--prs-divider); }
+  .prs--lines .prs__num:nth-last-child(2),
+  .prs--lines .prs__stat-text:last-child { border-bottom: 1px solid var(--prs-divider); }
+
+  .prs .prs__guarantee {
+    margin: clamp(28px, 4vw, 48px) 0 0;
+    font-size: calc(var(--prs-t-size) - 1px);
+    line-height: 1.5;
+    color: var(--prs-text);
+  }
+  .prs--guarantee-bold .prs__guarantee { font-weight: 600; }
+  .prs .prs__footnote {
+    margin: 18px 0 0;
+    font-size: max(13px, calc(var(--prs-t-size) - 4px));
+    line-height: 1.5;
+    color: var(--prs-muted);
+  }
+  .prs .prs__stats + .prs__footnote,
+  .prs .prs__stats + .prs__btn-wrap { margin-top: clamp(28px, 4vw, 40px); }
+  .prs__footnote a, .prs__guarantee a, .prs__stat-text a { color: inherit; text-decoration: underline; }
+
+  .prs__btn-wrap { margin-top: 24px; }
+  .prs .prs__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 34px;
+    border-radius: var(--prs-btn-radius);
+    border: 1.5px solid var(--prs-btn-bg);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+  }
+  .prs .prs__btn--solid { background: var(--prs-btn-bg); color: var(--prs-btn-text); }
+  .prs .prs__btn--solid:hover { opacity: 0.88; }
+  .prs .prs__btn--outline { background: transparent; color: var(--prs-btn-bg); }
+  .prs .prs__btn--outline:hover { background: var(--prs-btn-bg); color: var(--prs-btn-text); }
+
+  .prs__visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Reveal (only switched on by JS, so content never stays hidden) */
+  .prs.is-anim .prs-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+                transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+  }
+  .prs.is-anim .prs-reveal.is-in { opacity: 1; transform: none; }
+
+  /* Mobile */
+  @media screen and (max-width: 749px) {
+    .prs--mobile-media-bottom .prs__media { order: 2; }
+    .prs--stats-stacked .prs__stats { grid-template-columns: minmax(0, 1fr); }
+    .prs--stats-stacked .prs__num { padding: var(--prs-row-pad) 0 8px; }
+    .prs--stats-stacked .prs__stat-text { padding-top: 0; border-top: 0; }
+    .prs--stats-stacked.prs--lines .prs__num:nth-last-child(2) { border-bottom: 0; }
+    .prs .prs__btn { width: 100%; }
+  }
+
+  /* Tablet + desktop */
+  @media screen and (min-width: 750px) {
+    .prs__grid {
+      grid-template-columns: var(--prs-media-w) minmax(0, 1fr);
+      column-gap: clamp(28px, 5vw, var(--prs-gap));
+      align-items: var(--prs-valign);
+    }
+    .prs--media-right .prs__grid { grid-template-columns: minmax(0, 1fr) var(--prs-media-w); }
+    .prs.prs--media-right .prs__media { order: 2; }
+    .prs .prs__media { aspect-ratio: var(--prs-ratio-d); }
+    .prs--stretch .prs__media {
+      aspect-ratio: auto;
+      align-self: stretch;
+      height: 100%;
+      min-height: 420px;
+    }
+    .prs__video--desktop { display: block; }
+    .prs__video--mobile { display: none; }
+    .prs .prs__heading { margin-bottom: var(--prs-h-gap); }
+    .prs .prs__num { padding-right: var(--prs-stat-gap); }
+  }
+</style>
+
+<proven-results
+  id="prs-{{ section.id }}"
+  class="prs prs--media-{{ s.media_position }} prs--mobile-media-{{ s.mobile_media_position }} prs--{{ s.desktop_media_height }} prs--stats-{{ s.mobile_stat_layout }}{% if s.show_dividers %} prs--lines{% endif %}{% if s.guarantee_bold %} prs--guarantee-bold{% endif %}{% unless s.eyebrow_uppercase %} prs--eyebrow-normal{% endunless %}"
+  data-duration="{{ s.count_duration }}"
+  {% if s.count_up %}data-count-up{% endif %}
+  {% if s.reveal %}data-reveal{% endif %}
+  {% if s.video_autoplay %}data-autoplay{% endif %}
+>
+  <div class="prs__inner">
+    <div class="prs__grid">
+      <div class="prs__media prs-reveal">
+        {%- if show_video -%}
+          <div class="prs__video{% if s.video_mobile != blank %} prs__video--desktop{% endif %}" data-prs-video>
+            {{ s.video | video_tag: image_size: '1400x', loop: s.video_loop, muted: true, controls: s.video_controls }}
+          </div>
+          {%- if s.video_mobile != blank -%}
+            <div class="prs__video prs__video--mobile" data-prs-video>
+              {{ s.video_mobile | video_tag: image_size: '900x', loop: s.video_loop, muted: true, controls: s.video_controls }}
+            </div>
+          {%- endif -%}
+        {%- elsif s.image != blank -%}
+          {%- capture img_sizes -%}(min-width: 750px) {{ s.media_width }}vw, 100vw{%- endcapture -%}
+          {{ s.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1000, 1200, 1600', sizes: img_sizes }}
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'prs__placeholder' }}
+        {%- endif -%}
+      </div>
+
+      <div class="prs__content">
+        {%- if s.eyebrow != blank -%}
+          <p class="prs__eyebrow prs-reveal">{{ s.eyebrow | escape }}</p>
+        {%- endif -%}
+
+        {%- if s.heading != blank -%}
+          <{{ s.heading_tag }} class="prs__heading prs-reveal" style="--d: 80ms">{{ s.heading }}</{{ s.heading_tag }}>
+        {%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <div class="prs__stats">
+            {%- for block in section.blocks -%}
+              {%- assign d = forloop.index0 | times: 110 | plus: 180 -%}
+              {%- capture full_number -%}{{ block.settings.prefix }}{{ block.settings.number }}{{ block.settings.suffix }}{%- endcapture -%}
+              <div class="prs__num prs-reveal" style="--d: {{ d }}ms" {{ block.shopify_attributes }}>
+                <span class="prs__visually-hidden">{{ full_number | escape }}</span>
+                <span class="prs__num-inner" aria-hidden="true">
+                  {%- if block.settings.prefix != blank -%}<span class="prs__affix">{{ block.settings.prefix | escape }}</span>{%- endif -%}
+                  <span class="prs__value" data-count="{{ block.settings.number | escape }}">{{ block.settings.number | escape }}</span>
+                  {%- if block.settings.suffix != blank -%}<span class="prs__affix">{{ block.settings.suffix | escape }}</span>{%- endif -%}
+                </span>
+              </div>
+              <div class="prs__stat-text prs-reveal" style="--d: {{ d | plus: 70 }}ms">
+                <p>{{ block.settings.text }}</p>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if s.guarantee != blank -%}
+          <p class="prs__guarantee prs-reveal">{{ s.guarantee }}</p>
+        {%- endif -%}
+
+        {%- if s.button_label != blank -%}
+          <div class="prs__btn-wrap prs-reveal">
+            <a class="prs__btn prs__btn--{{ s.button_style }}" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button_label | escape }}</a>
+          </div>
+        {%- endif -%}
+
+        {%- if s.footnote != blank -%}
+          <p class="prs__footnote prs-reveal">{{ s.footnote }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</proven-results>
+
+<script>
+  (function () {
+    if (!window.customElements) return;
+    if (!customElements.get('proven-results')) {
+      class ProvenResults extends HTMLElement {
+        connectedCallback() {
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => this.init(), { once: true });
+          } else {
+            this.init();
+          }
+        }
+
+        disconnectedCallback() {
+          (this._obs || []).forEach((o) => o.disconnect());
+          this._obs = [];
+          this._ready = false;
+        }
+
+        init() {
+          if (this._ready) return;
+          this._ready = true;
+          this._obs = [];
+
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const hasIO = 'IntersectionObserver' in window;
+          const reveal = this.hasAttribute('data-reveal') && hasIO && !reduced;
+          const countUp = this.hasAttribute('data-count-up') && hasIO && !reduced;
+
+          this.setupVideo(hasIO, reduced);
+          if (!reveal && !countUp) return;
+
+          const targets = new Set();
+          if (reveal) {
+            this.classList.add('is-anim');
+            this.querySelectorAll('.prs-reveal').forEach((el) => targets.add(el));
+          }
+          if (countUp) {
+            this.querySelectorAll('[data-count]').forEach((el) => {
+              if (!ProvenResults.parse(el.dataset.count)) return;
+              el.setAttribute('data-count-pending', '');
+              targets.add(reveal ? el.closest('.prs-reveal') || el : el);
+            });
+          }
+
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const t = entry.target;
+                io.unobserve(t);
+                t.classList.add('is-in');
+                const nums = t.hasAttribute('data-count-pending') ? [t] : t.querySelectorAll('[data-count-pending]');
+                nums.forEach((n) => this.count(n));
+              });
+            },
+            { threshold: 0.12, rootMargin: reveal ? '0px 0px -40px 0px' : '0px' }
+          );
+          targets.forEach((t) => io.observe(t));
+          this._obs.push(io);
+        }
+
+        static parse(raw) {
+          const str = String(raw || '').trim();
+          const clean = str.replace(/,/g, '');
+          if (!/^\d+(\.\d+)?$/.test(clean)) return null;
+          return { value: parseFloat(clean), dec: (clean.split('.')[1] || '').length, comma: str.indexOf(',') > -1 };
+        }
+
+        count(el) {
+          el.removeAttribute('data-count-pending');
+          const p = ProvenResults.parse(el.dataset.count);
+          if (!p) return;
+          const finalText = el.textContent;
+          el.style.minWidth = Math.ceil(el.getBoundingClientRect().width) + 'px';
+          const dur = parseInt(this.dataset.duration, 10) || 1600;
+          const fmt = (v) => {
+            let str = v.toFixed(p.dec);
+            if (p.comma) {
+              const parts = str.split('.');
+              parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+              str = parts.join('.');
+            }
+            return str;
+          };
+          const start = performance.now();
+          const step = (now) => {
+            const t = Math.min(1, (now - start) / dur);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = t < 1 ? fmt(p.value * eased) : finalText;
+            if (t < 1) requestAnimationFrame(step);
+          };
+          el.textContent = fmt(0);
+          requestAnimationFrame(step);
+        }
+
+        setupVideo(hasIO, reduced) {
+          const vids = Array.from(this.querySelectorAll('[data-prs-video] video'));
+          if (!vids.length) return;
+          const auto = this.hasAttribute('data-autoplay') && !reduced;
+          vids.forEach((v) => {
+            v.muted = true;
+            v.setAttribute('muted', '');
+            v.setAttribute('playsinline', '');
+            v.setAttribute('webkit-playsinline', '');
+            if (!auto) v.setAttribute('controls', '');
+          });
+          if (!auto) return;
+
+          const tryPlay = (v) => {
+            const p = v.play();
+            if (p && p.catch) p.catch(() => v.setAttribute('controls', ''));
+          };
+          if (!hasIO) {
+            vids.forEach((v) => { if (v.offsetParent !== null) tryPlay(v); });
+            return;
+          }
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((e) => {
+                if (e.isIntersecting) tryPlay(e.target);
+                else e.target.pause();
+              });
+            },
+            { threshold: 0.1 }
+          );
+          vids.forEach((v) => io.observe(v));
+          this._obs.push(io);
+        }
+      }
+      customElements.define('proven-results', ProvenResults);
+    }
+    var el = document.getElementById('prs-{{ section.id }}');
+    if (el && typeof el.init === 'function') el.init();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Proven results",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "max_blocks": 6,
+  "settings": [
+    { "type": "header", "content": "Media" },
+    {
+      "type": "select",
+      "id": "media_type",
+      "label": "Media type",
+      "options": [
+        { "value": "video", "label": "Video" },
+        { "value": "image", "label": "Image" }
+      ],
+      "default": "video"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video",
+      "info": "Upload an MP4 or MOV. Plays muted and looped, like a GIF."
+    },
+    {
+      "type": "video",
+      "id": "video_mobile",
+      "label": "Mobile video (optional)",
+      "info": "Use a vertical cut for phones. Leave empty to use the main video."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Shown when media type is Image."
+    },
+    { "type": "checkbox", "id": "video_autoplay", "label": "Autoplay video (muted)", "default": true },
+    { "type": "checkbox", "id": "video_loop", "label": "Loop video", "default": true },
+    {
+      "type": "checkbox",
+      "id": "video_controls",
+      "label": "Show video controls",
+      "default": false,
+      "info": "Controls show anyway when autoplay is off."
+    },
+
+    { "type": "header", "content": "Media layout" },
+    {
+      "type": "select",
+      "id": "media_position",
+      "label": "Desktop media position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "media_width",
+      "label": "Desktop media width",
+      "min": 30,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "desktop_media_height",
+      "label": "Desktop media height",
+      "options": [
+        { "value": "ratio", "label": "Use aspect ratio" },
+        { "value": "stretch", "label": "Match text height" }
+      ],
+      "default": "ratio"
+    },
+    {
+      "type": "select",
+      "id": "media_ratio_desktop",
+      "label": "Desktop aspect ratio",
+      "options": [
+        { "value": "adapt", "label": "Original" },
+        { "value": "1/1", "label": "Square 1:1" },
+        { "value": "4/5", "label": "Portrait 4:5" },
+        { "value": "3/4", "label": "Portrait 3:4" },
+        { "value": "2/3", "label": "Portrait 2:3" },
+        { "value": "9/16", "label": "Vertical 9:16" },
+        { "value": "16/9", "label": "Landscape 16:9" }
+      ],
+      "default": "4/5"
+    },
+    {
+      "type": "select",
+      "id": "media_ratio_mobile",
+      "label": "Mobile aspect ratio",
+      "options": [
+        { "value": "adapt", "label": "Original" },
+        { "value": "1/1", "label": "Square 1:1" },
+        { "value": "4/5", "label": "Portrait 4:5" },
+        { "value": "3/4", "label": "Portrait 3:4" },
+        { "value": "2/3", "label": "Portrait 2:3" },
+        { "value": "9/16", "label": "Vertical 9:16" },
+        { "value": "16/9", "label": "Landscape 16:9" }
+      ],
+      "default": "4/5"
+    },
+    {
+      "type": "select",
+      "id": "mobile_media_position",
+      "label": "Mobile media position",
+      "options": [
+        { "value": "top", "label": "Above text" },
+        { "value": "bottom", "label": "Below text" }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "range",
+      "id": "media_radius",
+      "label": "Media corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Proven results" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Proven on real skin." },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading tag (SEO)",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "guarantee",
+      "label": "Guarantee line",
+      "default": "30-day money back guarantee. Try it risk-free."
+    },
+    { "type": "checkbox", "id": "guarantee_bold", "label": "Bold guarantee line", "default": true },
+    {
+      "type": "inline_richtext",
+      "id": "footnote",
+      "label": "Footnote",
+      "default": "*Based on a consumer use survey of 100 women aged 25–69 after 4 weeks of daily use."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "info": "Leave empty to hide the button."
+    },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        { "value": "solid", "label": "Solid" },
+        { "value": "outline", "label": "Outline" }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "Button corner radius",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    },
+
+    { "type": "header", "content": "Typography" },
+    {
+      "type": "paragraph",
+      "content": "Body text always uses your theme's body font. The heading uses your theme's heading font unless you pick a custom one."
+    },
+    {
+      "type": "select",
+      "id": "heading_font_source",
+      "label": "Heading font",
+      "options": [
+        { "value": "theme_heading", "label": "Theme heading font" },
+        { "value": "theme_body", "label": "Theme body font" },
+        { "value": "custom", "label": "Custom (pick below)" }
+      ],
+      "default": "theme_heading"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Custom heading font",
+      "default": "playfair_display_n4"
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading weight",
+      "options": [
+        { "value": "default", "label": "Font default" },
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "number_font",
+      "label": "Stat number font",
+      "options": [
+        { "value": "heading", "label": "Same as heading" },
+        { "value": "body", "label": "Theme body font" }
+      ],
+      "default": "heading"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading size (desktop)",
+      "min": 28,
+      "max": 96,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size (mobile)",
+      "min": 22,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 38
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "label": "Heading letter spacing",
+      "min": -5,
+      "max": 5,
+      "step": 1,
+      "default": -2,
+      "info": "Negative tightens, positive loosens."
+    },
+    {
+      "type": "range",
+      "id": "number_size_desktop",
+      "label": "Number size (desktop)",
+      "min": 32,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 76
+    },
+    {
+      "type": "range",
+      "id": "number_size_mobile",
+      "label": "Number size (mobile)",
+      "min": 28,
+      "max": 88,
+      "step": 2,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "text_size_desktop",
+      "label": "Text size (desktop)",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "text_size_mobile",
+      "label": "Text size (mobile)",
+      "min": 14,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_size",
+      "label": "Eyebrow size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    { "type": "checkbox", "id": "eyebrow_uppercase", "label": "Uppercase eyebrow", "default": true },
+
+    { "type": "header", "content": "Stats layout" },
+    {
+      "type": "select",
+      "id": "mobile_stat_layout",
+      "label": "Stats on mobile",
+      "options": [
+        { "value": "inline", "label": "Number beside text" },
+        { "value": "stacked", "label": "Number above text" }
+      ],
+      "default": "inline"
+    },
+    { "type": "checkbox", "id": "show_dividers", "label": "Show divider lines", "default": true },
+    {
+      "type": "range",
+      "id": "stat_padding",
+      "label": "Row spacing",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "stat_gap",
+      "label": "Space between number and text",
+      "min": 16,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "heading_spacing",
+      "label": "Space under heading",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "color_bg", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "color_eyebrow", "label": "Eyebrow", "default": "#b3541e" },
+    { "type": "color", "id": "color_heading", "label": "Heading", "default": "#111111" },
+    { "type": "color", "id": "color_number", "label": "Numbers", "default": "#b3541e" },
+    { "type": "color", "id": "color_text", "label": "Text", "default": "#1c1c1c" },
+    { "type": "color", "id": "color_muted", "label": "Footnote", "default": "#6b6b6b" },
+    { "type": "color", "id": "color_divider", "label": "Divider lines", "default": "#e7e2dc" },
+    { "type": "color", "id": "color_button_bg", "label": "Button", "default": "#111111" },
+    { "type": "color", "id": "color_button_text", "label": "Button text", "default": "#ffffff" },
+
+    { "type": "header", "content": "Section layout" },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Max width",
+      "min": 960,
+      "max": 1680,
+      "step": 20,
+      "unit": "px",
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Gap between media and text",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "label": "Text column max width",
+      "min": 400,
+      "max": 960,
+      "step": 20,
+      "unit": "px",
+      "default": 780
+    },
+    {
+      "type": "select",
+      "id": "vertical_align",
+      "label": "Desktop vertical alignment",
+      "options": [
+        { "value": "start", "label": "Top" },
+        { "value": "center", "label": "Middle" },
+        { "value": "end", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding (desktop)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding (desktop)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+
+    { "type": "header", "content": "Animation" },
+    { "type": "checkbox", "id": "reveal", "label": "Fade in on scroll", "default": true },
+    {
+      "type": "checkbox",
+      "id": "count_up",
+      "label": "Count up numbers",
+      "default": true,
+      "info": "Works on plain numbers like 97, 4.9 or 10,000."
+    },
+    {
+      "type": "range",
+      "id": "count_duration",
+      "label": "Count up duration",
+      "min": 600,
+      "max": 3000,
+      "step": 100,
+      "unit": "ms",
+      "default": 1600
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "default": "97",
+          "info": "Digits only for the count-up, e.g. 97, 4.9 or 10,000."
+        },
+        { "type": "text", "id": "prefix", "label": "Before number", "info": "Optional, e.g. + or $" },
+        { "type": "text", "id": "suffix", "label": "After number", "default": "%" },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "felt it was so lightweight, it was like wearing nothing at all.*"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Proven results",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": {
+            "number": "97",
+            "suffix": "%",
+            "text": "felt it was so lightweight, it was like wearing nothing at all.*"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "number": "95",
+            "suffix": "%",
+            "text": "noticed visibly smoother skin within the first week.*"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "number": "90",
+            "suffix": "%",
+            "text": "said their skin stayed hydrated, smooth and fresh all day.*"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
