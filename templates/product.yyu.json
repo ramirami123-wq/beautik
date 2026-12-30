@@ -397,12 +397,12 @@
     "video_carousel_j3XaKj": {
       "type": "video-carousel",
       "blocks": {
-        "video_yzBVyp": {
+        "video_ABTRDW": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/ssstik.io_1798484467183.mp4",
+            "video": "shopify://files/videos/WhatsApp Video 2026-12-30 at 09.59.34.mp4",
             "caption": "",
-            "product": "two-in-one-eyelash-curling-eyebrow-shaping"
+            "product": "make-up-brush-cleaner"
           }
         },
         "video_6AaLht": {
@@ -423,7 +423,7 @@
         }
       },
       "block_order": [
-        "video_yzBVyp",
+        "video_ABTRDW",
         "video_6AaLht",
         "video_dM3nDf"
       ],
