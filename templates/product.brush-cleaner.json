@@ -247,6 +247,50 @@
         "button_text": "#ffffff"
       }
     },
+    "whatsapp_reviews_gc8kRL": {
+      "type": "whatsapp-reviews",
+      "blocks": {
+        "chat_hjkXbK": {
+          "type": "chat",
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-30_at_13.36.30.jpg",
+            "product": "",
+            "caption": ""
+          }
+        },
+        "chat_44z3am": {
+          "type": "chat",
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-30_at_13.36.31.jpg",
+            "product": "",
+            "caption": ""
+          }
+        },
+        "chat_yF4VCh": {
+          "type": "chat",
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-30_at_13.36.30_2.jpg",
+            "product": "",
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "chat_hjkXbK",
+        "chat_44z3am",
+        "chat_yF4VCh"
+      ],
+      "name": "WhatsApp reviews",
+      "settings": {
+        "heading": "Straight from our chats",
+        "subtext": "",
+        "filter": true,
+        "shape": "9 / 16",
+        "space": 40,
+        "bg": "#ffffff",
+        "text": "#1c1c1c"
+      }
+    },
     "product-recommendations": {
       "type": "product-recommendations",
       "disabled": true,
@@ -345,6 +389,7 @@
     "rich_text_rJQcr9",
     "custom_liquid_kDVwcG",
     "video_carousel_m93hGt",
+    "whatsapp_reviews_gc8kRL",
     "product-recommendations",
     "testimonials"
   ]
