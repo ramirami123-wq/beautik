@@ -518,7 +518,7 @@
           "type": "chat",
           "settings": {
             "image": "shopify://shop_images/WhatsApp_Image_2026-12-30_at_14.01.32.jpg",
-            "product": "",
+            "product": "two-in-one-eyelash-curling-eyebrow-shaping",
             "caption": ""
           }
         },
@@ -526,7 +526,7 @@
           "type": "chat",
           "settings": {
             "image": "shopify://shop_images/WhatsApp_Image_2026-12-30_at_13.48.11.jpg",
-            "product": "",
+            "product": "two-in-one-eyelash-curling-eyebrow-shaping",
             "caption": ""
           }
         },
@@ -557,7 +557,7 @@
       "settings": {
         "heading": "Straight from our chats",
         "subtext": "",
-        "filter": true,
+        "filter": false,
         "shape": "9 / 16",
         "space": 40,
         "bg": "#ffffff",
