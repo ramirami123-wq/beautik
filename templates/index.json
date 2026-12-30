@@ -311,6 +311,31 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
+    },
+    "contact_form_gxzr7b": {
+      "type": "contact-form",
+      "blocks": {
+        "media_fDpkqj": {
+          "type": "media",
+          "settings": {
+            "heading": "Follow us"
+          }
+        }
+      },
+      "block_order": [
+        "media_fDpkqj"
+      ],
+      "name": "t:sections.contact-form.presets.name",
+      "settings": {
+        "return_url": "",
+        "show_phone": true,
+        "show_divider": false,
+        "heading": "Leave a Review",
+        "heading_size": "h2",
+        "heading_tag": "h2",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
@@ -321,6 +346,7 @@
     "empty_space_Ykh9TH",
     "scroll_reveal_photo_kWrbr8",
     "empty_space_XaN6N8",
-    "collage_NdpVrn"
+    "collage_NdpVrn",
+    "contact_form_gxzr7b"
   ]
 }
