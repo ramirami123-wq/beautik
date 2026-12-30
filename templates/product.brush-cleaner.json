@@ -184,35 +184,35 @@
     "video_carousel_m93hGt": {
       "type": "video-carousel",
       "blocks": {
-        "video_mNEmpp": {
+        "video_dBieEb": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/ssstik.io_1798571890580.mp4",
+            "video": "shopify://files/videos/WhatsApp Video 2026-12-30 at 10.02.47.mp4",
             "caption": "",
             "product": "make-up-brush-cleaner"
           }
         },
-        "video_c9WyUb": {
+        "video_i9GrP6": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/ssstik.io_1798571755689.mp4",
+            "video": "shopify://files/videos/WhatsApp Video 2026-12-30 at 10.02.47 (1).mp4",
             "caption": "",
             "product": "make-up-brush-cleaner"
           }
         },
-        "video_KwqPC8": {
+        "video_6eM48X": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/ssstik.io_1798571906427.mp4",
+            "video": "shopify://files/videos/WhatsApp Video 2026-12-30 at 10.02.47 (2).mp4",
             "caption": "",
             "product": "make-up-brush-cleaner"
           }
         }
       },
       "block_order": [
-        "video_mNEmpp",
-        "video_c9WyUb",
-        "video_KwqPC8"
+        "video_dBieEb",
+        "video_i9GrP6",
+        "video_6eM48X"
       ],
       "name": "Video Carousel",
       "settings": {

@@ -609,14 +609,6 @@
             "block_bg_color": ""
           }
         },
-        "question_aTwwy3": {
-          "type": "question",
-          "settings": {
-            "question": "Gentle heat molds lashes upward. No clamping, no damage.",
-            "answer": "<p>Yes. Anti-scald silicone tip + auto shut-off after 5 min.</p>",
-            "block_bg_color": ""
-          }
-        },
         "question_6gATUN": {
           "type": "question",
           "settings": {
@@ -628,7 +620,7 @@
         "question_hikGn9": {
           "type": "question",
           "settings": {
-            "question": "Yes. Anti-scald silicone tip + auto shut-off after 5 min.",
+            "question": "How often should I use it?",
             "answer": "<p>Yes. Use low heat for daily use. Most use 4-5x per week</p>",
             "block_bg_color": ""
           }
@@ -636,7 +628,6 @@
       },
       "block_order": [
         "question_Ej6rm6",
-        "question_aTwwy3",
         "question_6gATUN",
         "question_hikGn9"
       ],
