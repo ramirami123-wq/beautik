@@ -1,0 +1,149 @@
+{%- assign s = section.settings -%}
+{%- assign id = section.id -%}
+<style>
+  #bx-{{ id }} { position: relative; overflow: hidden; padding: 52px 18px; background: {{ s.bg }}; color: {{ s.text }}; text-align: center; }
+  #bx-{{ id }} *, #bx-{{ id }} *::before, #bx-{{ id }} *::after { box-sizing: border-box; }
+  #bx-{{ id }} h2 { margin: 0 0 12px; color: inherit; font-size: clamp(30px, 6vw, 48px); line-height: 1.15; }
+  #bx-{{ id }} p { margin: 0; line-height: 1.55; }
+  #bx-{{ id }} img, #bx-{{ id }} .bx-ph { display: block; width: 100%; height: 100%; object-fit: cover; }
+  #bx-{{ id }} .bx-ph { background: rgba(128,128,128,.18); fill: currentColor; opacity: .5; }
+  #bx-{{ id }} .bx-wrap { max-width: 1000px; margin: 0 auto; }
+  #bx-{{ id }} h2 { color: {{ s.accent }}; }
+  #bx-{{ id }} .bx-sub { max-width: 520px; margin: 0 auto; opacity: .85; }
+  #bx-{{ id }} .bx-label { margin-top: 28px; color: {{ s.accent }}; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+  #bx-{{ id }} .bx-card { max-width: 620px; margin: 30px auto 0; padding-top: 34px; overflow: hidden; border: 1px solid rgba(236,214,170,.55); border-radius: 36px; }
+  #bx-{{ id }} .bx-feats { display: grid; grid-template-columns: 1fr 1fr; }
+  #bx-{{ id }} .bx-feat { padding: 0 10px; font-size: 15px; }
+  #bx-{{ id }} .bx-feat + .bx-feat { border-left: 1px solid rgba(236,214,170,.3); }
+  #bx-{{ id }} .bx-feat svg { width: 76px; height: 76px; margin-bottom: 12px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  #bx-{{ id }} .bx-visual { aspect-ratio: 4 / 5; margin-top: 20px; }
+</style>
+
+<div id="bx-{{ id }}">
+  <div class="bx-wrap">
+    <h2 class="bx-t">{{ s.heading | escape }}</h2>
+    <p class="bx-sub bx-t">{{ s.sub | escape }}</p>
+    <p class="bx-label bx-t">{{ s.label | escape }}</p>
+    <div class="bx-card">
+      <div class="bx-feats">
+        <div class="bx-feat">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 19c5-7 19-7 21 5 1 8-8 13-14 9-5-3-4-11 2-12 4-1 7 3 5 6-1 2-4 2-4 0"/></svg>
+          <p><strong>{{ s.f1_title | escape }}</strong><br>{{ s.f1_text | escape }}</p>
+        </div>
+        <div class="bx-feat">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M24 12l10 4v8c0 6-4 10-10 12-6-2-10-6-10-12v-8zM19 23l4 4 7-7"/></svg>
+          <p><strong>{{ s.f2_title | escape }}</strong><br>{{ s.f2_text | escape }}</p>
+        </div>
+      </div>
+      <div class="bx-visual">{% if s.image != blank %}{{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', class: 'bx-img' }}{% else %}{{ 'product-1' | placeholder_svg_tag: 'bx-img bx-ph' }}{% endif %}</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  function load(src) {
+    return new Promise(function (ok, no) {
+      var t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t);
+    });
+  }
+  var base = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/';
+  window.bxGsap = window.bxGsap || (window.gsap && window.ScrollTrigger ? Promise.resolve() :
+    load(base + 'gsap.min.js').then(function () { return load(base + 'ScrollTrigger.min.js'); }));
+  window.bxGsap.then(function () {
+    gsap.registerPlugin(ScrollTrigger);
+    var root = document.getElementById('bx-{{ section.id }}');
+    if (!root) return;
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', function () {
+      var q = gsap.utils.selector(root);
+      function at(el, start) { return { trigger: el, start: start || 'top 82%', once: true }; }
+      gsap.from(q('.bx-t'), { y: 24, opacity: 0, duration: .7, stagger: .12, scrollTrigger: at(root) });
+      q('.bx-feat svg *').forEach(function (p) {
+        var len = p.getTotalLength();
+        gsap.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.2, scrollTrigger: at(q('.bx-feats')[0]) });
+      });
+      gsap.from(q('.bx-feat p'), { y: 16, opacity: 0, stagger: .2, delay: .4, scrollTrigger: at(q('.bx-feats')[0]) });
+      gsap.fromTo(q('.bx-visual > *'), { yPercent: 14, scale: .92 }, { yPercent: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: q('.bx-visual')[0], start: 'top bottom', end: 'bottom bottom', scrub: 1 } });
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Brow clean trim",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Clean eyebrow trimming"
+    },
+    {
+      "type": "text",
+      "id": "sub",
+      "label": "Text",
+      "default": "The 360\u00b0 head gets into the tricky angles around your arch."
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Small line",
+      "default": "Circular blade with rounded edges"
+    },
+    {
+      "type": "text",
+      "id": "f1_title",
+      "label": "Feature 1 title",
+      "default": "Open seam"
+    },
+    {
+      "type": "text",
+      "id": "f1_text",
+      "label": "Feature 1 text",
+      "default": "Picks up more hairs"
+    },
+    {
+      "type": "text",
+      "id": "f2_title",
+      "label": "Feature 2 title",
+      "default": "R-shaped edge"
+    },
+    {
+      "type": "text",
+      "id": "f2_text",
+      "label": "Feature 2 text",
+      "default": "Rounded to be gentle on skin"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "See-through render of the head (4:5, dark green)"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background (match the photo)",
+      "default": "#0b1c18"
+    },
+    {
+      "type": "color",
+      "id": "text",
+      "label": "Text",
+      "default": "#dfe5e2"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Gold",
+      "default": "#ecd6aa"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brow clean trim"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,150 @@
+{%- assign s = section.settings -%}
+{%- assign id = section.id -%}
+<style>
+  #bx-{{ id }} { position: relative; overflow: hidden; padding: 52px 18px; background: {{ s.bg }}; color: {{ s.text }}; text-align: center; }
+  #bx-{{ id }} *, #bx-{{ id }} *::before, #bx-{{ id }} *::after { box-sizing: border-box; }
+  #bx-{{ id }} h2 { margin: 0 0 12px; color: inherit; font-size: clamp(30px, 6vw, 48px); line-height: 1.15; }
+  #bx-{{ id }} p { margin: 0; line-height: 1.55; }
+  #bx-{{ id }} img, #bx-{{ id }} .bx-ph { display: block; width: 100%; height: 100%; object-fit: cover; }
+  #bx-{{ id }} .bx-ph { background: rgba(128,128,128,.18); fill: currentColor; opacity: .5; }
+  #bx-{{ id }} .bx-wrap { max-width: 1000px; margin: 0 auto; }
+  #bx-{{ id }} .bx-stage { position: relative; max-width: 620px; aspect-ratio: 1; margin: 22px auto 0; }
+  #bx-{{ id }} .bx-main { position: absolute; inset: 0; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+  #bx-{{ id }} .bx-glow { position: absolute; width: 34%; aspect-ratio: 1; left: {{ s.glow_x }}%; top: {{ s.glow_y }}%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(255,241,200,.9), rgba(255,226,150,0)); mix-blend-mode: screen; pointer-events: none; }
+  #bx-{{ id }} .bx-zoom { position: absolute; right: 0; top: 52%; width: 40%; aspect-ratio: 1; overflow: hidden; border: 3px solid #fff; border-radius: 50%; background: #fff; }
+  #bx-{{ id }} h3 { margin: 24px 0 10px; color: inherit; font-size: 24px; }
+  #bx-{{ id }} ul { display: inline-block; margin: 0; padding: 0; list-style: none; text-align: left; line-height: 1.9; }
+  #bx-{{ id }} li::before { content: '\25C6'; margin-right: 10px; font-size: 10px; }
+</style>
+
+<div id="bx-{{ id }}">
+  <div class="bx-wrap">
+    <h2 class="bx-t">{{ s.heading | escape }}</h2>
+    <p class="bx-t">{{ s.sub | escape }}</p>
+    <div class="bx-stage">
+      <div class="bx-main">{% if s.image != blank %}{{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', class: 'bx-img' }}{% else %}{{ 'product-1' | placeholder_svg_tag: 'bx-img bx-ph' }}{% endif %}</div>
+      <div class="bx-glow"></div>
+      <div class="bx-zoom">{% if s.zoom != blank %}{{ s.zoom | image_url: width: 700 | image_tag: loading: 'lazy', class: 'bx-img' }}{% else %}{{ 'image' | placeholder_svg_tag: 'bx-img bx-ph' }}{% endif %}</div>
+    </div>
+    <div class="bx-net">
+      <h3>{{ s.net_title | escape }}</h3>
+      <ul><li>{{ s.net_1 | escape }}</li><li>{{ s.net_2 | escape }}</li></ul>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  function load(src) {
+    return new Promise(function (ok, no) {
+      var t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t);
+    });
+  }
+  var base = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/';
+  window.bxGsap = window.bxGsap || (window.gsap && window.ScrollTrigger ? Promise.resolve() :
+    load(base + 'gsap.min.js').then(function () { return load(base + 'ScrollTrigger.min.js'); }));
+  window.bxGsap.then(function () {
+    gsap.registerPlugin(ScrollTrigger);
+    var root = document.getElementById('bx-{{ section.id }}');
+    if (!root) return;
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', function () {
+      var q = gsap.utils.selector(root);
+      function at(el, start) { return { trigger: el, start: start || 'top 82%', once: true }; }
+      gsap.from(q('.bx-t'), { y: 24, opacity: 0, duration: .7, stagger: .12, scrollTrigger: at(root) });
+      var stage = q('.bx-stage')[0];
+      gsap.timeline({ scrollTrigger: at(stage, 'top 65%') })
+        .from(q('.bx-main'), { filter: 'brightness(0.2)', duration: 1 })
+        .from(q('.bx-glow'), { scale: 0, opacity: 0, duration: .25 }, .5)
+        .to(q('.bx-glow'), { opacity: .25, duration: .12, repeat: 3, yoyo: true })
+        .from(q('.bx-zoom'), { scale: 0, duration: .6, ease: 'back.out(1.5)' }, '-=.2');
+      gsap.from(q('.bx-net > h3, .bx-net li'), { x: -24, opacity: 0, stagger: .15, scrollTrigger: at(q('.bx-net')[0], 'top 90%') });
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Brow built-in light",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Built-in light on top"
+    },
+    {
+      "type": "text",
+      "id": "sub",
+      "label": "Text",
+      "default": "See the fine hairs, even in a dim room."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Trimmer head on black (square)"
+    },
+    {
+      "type": "image_picker",
+      "id": "zoom",
+      "label": "Close-up of the blade cap (square)"
+    },
+    {
+      "type": "range",
+      "id": "glow_x",
+      "label": "Light: left to right",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "%",
+      "default": 66
+    },
+    {
+      "type": "range",
+      "id": "glow_y",
+      "label": "Light: top to bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "%",
+      "default": 24
+    },
+    {
+      "type": "text",
+      "id": "net_title",
+      "label": "Small heading",
+      "default": "Round cap blade net"
+    },
+    {
+      "type": "text",
+      "id": "net_1",
+      "label": "Point 1",
+      "default": "Built-in protective net"
+    },
+    {
+      "type": "text",
+      "id": "net_2",
+      "label": "Point 2",
+      "default": "Sits between the blade and your skin"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background (match the photo)",
+      "default": "#080606"
+    },
+    {
+      "type": "color",
+      "id": "text",
+      "label": "Text",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brow built-in light"
+    }
+  ]
+}
+{% endschema %}
