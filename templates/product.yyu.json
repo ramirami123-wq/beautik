@@ -401,50 +401,6 @@
         "text": "#ffffff"
       }
     },
-    "brow_how_to_caFqba": {
-      "type": "brow-how-to",
-      "blocks": {
-        "step_Jz96zW": {
-          "type": "step",
-          "settings": {
-            "text": "Press and hold the power button for 2 seconds to turn it on. Short press to change the heat: green light is 60°C, red light is 70°C."
-          }
-        },
-        "step_Gt7gCy": {
-          "type": "step",
-          "settings": {
-            "text": "Press and hold the round button to adjust the eyelash curler."
-          }
-        },
-        "step_6ncU4g": {
-          "type": "step",
-          "settings": {
-            "text": "Let it preheat for 20 seconds, then use it."
-          }
-        },
-        "step_cRGFhC": {
-          "type": "step",
-          "settings": {
-            "text": "Short press the square button to turn the eyebrow trimmer on or off."
-          }
-        }
-      },
-      "block_order": [
-        "step_Jz96zW",
-        "step_Gt7gCy",
-        "step_6ncU4g",
-        "step_cRGFhC"
-      ],
-      "name": "Brow how to use",
-      "settings": {
-        "heading": "How to use",
-        "tip": "Tip: the eyelash curler and eyebrow trimmer can't be used at the same time.",
-        "safety": "Keep the heated comb off your eyelids and skin.",
-        "bg": "#FFFFFF",
-        "text": "#2b2320",
-        "dark": "#2b2320"
-      }
-    },
     "rich_text_cn4bwT": {
       "type": "rich-text",
       "blocks": {
@@ -810,11 +766,10 @@
     "main",
     "custom_liquid_KCFB3N",
     "scrolling_comp_tNAHFH",
-    "video_stats_B3ndWU",
     "brow_open_clip_rNTYth",
     "brow_clean_trim_PRgtWM",
     "brow_light_wQFmi3",
-    "brow_how_to_caFqba",
+    "video_stats_B3ndWU",
     "rich_text_cn4bwT",
     "custom_liquid_JfqeJQ",
     "video_carousel_j3XaKj",
