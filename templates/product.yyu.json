@@ -357,12 +357,48 @@
         "heading": "Open clip design",
         "line_1": "360° reach for messy eyebrows.",
         "line_2": "Trim right where you point it.",
+        "image": "shopify://shop_images/Gemini_Generated_Image_6473ec8e408b9b61.jpg",
+        "inset": "shopify://shop_images/Gemini_Generated_Image_cfca3ba260a6fa4f.jpg",
         "rings": true,
-        "ring_x": 68,
-        "ring_y": 30,
+        "ring_x": 82,
+        "ring_y": 16,
         "bg": "#FFFFFF",
         "text": "#2b2320",
         "accent": "#f08a1d"
+      }
+    },
+    "brow_clean_trim_PRgtWM": {
+      "type": "brow-clean-trim",
+      "name": "Brow clean trim",
+      "settings": {
+        "heading": "Clean eyebrow trimming",
+        "sub": "The 360° head gets into the tricky angles around your arch.",
+        "label": "Circular blade with rounded edges",
+        "f1_title": "Open seam",
+        "f1_text": "Picks up more hairs",
+        "f2_title": "R-shaped edge",
+        "f2_text": "Rounded to be gentle on skin",
+        "image": "shopify://shop_images/Gemini_Generated_Image_df3ed4ea4f477154.jpg",
+        "bg": "#FFFFFF",
+        "text": "#000000",
+        "accent": "#000000"
+      }
+    },
+    "brow_light_wQFmi3": {
+      "type": "brow-light",
+      "name": "Brow built-in light",
+      "settings": {
+        "heading": "Built-in light on top",
+        "sub": "See the fine hairs, even in a dim room.",
+        "image": "shopify://shop_images/Gemini_Generated_Image_35ced4b9505db650.jpg",
+        "zoom": "shopify://shop_images/Gemini_Generated_Image_01af4a7b45db97f2.jpg",
+        "glow_x": 66,
+        "glow_y": 24,
+        "net_title": "Round cap blade net",
+        "net_1": "Built-in protective net",
+        "net_2": "Sits between the blade and your skin",
+        "bg": "#080606",
+        "text": "#ffffff"
       }
     },
     "brow_how_to_caFqba": {
@@ -407,37 +443,6 @@
         "bg": "#FFFFFF",
         "text": "#2b2320",
         "dark": "#2b2320"
-      }
-    },
-    "brow_clean_trim_PRgtWM": {
-      "type": "brow-clean-trim",
-      "name": "Brow clean trim",
-      "settings": {
-        "heading": "Clean eyebrow trimming",
-        "sub": "The 360° head gets into the tricky angles around your arch.",
-        "label": "Circular blade with rounded edges",
-        "f1_title": "Open seam",
-        "f1_text": "Picks up more hairs",
-        "f2_title": "R-shaped edge",
-        "f2_text": "Rounded to be gentle on skin",
-        "bg": "#FFFFFF",
-        "text": "#000000",
-        "accent": "#ecd6aa"
-      }
-    },
-    "brow_light_wQFmi3": {
-      "type": "brow-light",
-      "name": "Brow built-in light",
-      "settings": {
-        "heading": "Built-in light on top",
-        "sub": "See the fine hairs, even in a dim room.",
-        "glow_x": 66,
-        "glow_y": 24,
-        "net_title": "Round cap blade net",
-        "net_1": "Built-in protective net",
-        "net_2": "Sits between the blade and your skin",
-        "bg": "#080606",
-        "text": "#ffffff"
       }
     },
     "rich_text_cn4bwT": {
@@ -807,9 +812,9 @@
     "scrolling_comp_tNAHFH",
     "video_stats_B3ndWU",
     "brow_open_clip_rNTYth",
-    "brow_how_to_caFqba",
     "brow_clean_trim_PRgtWM",
     "brow_light_wQFmi3",
+    "brow_how_to_caFqba",
     "rich_text_cn4bwT",
     "custom_liquid_JfqeJQ",
     "video_carousel_j3XaKj",
